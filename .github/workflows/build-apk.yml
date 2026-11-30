@@ -26,6 +26,11 @@ jobs:
         with:
           gradle-version: '8.9'
 
+      - name: Extract Tafseer Pages
+        run: |
+          mkdir -p app/src/main/assets/pages
+          tar -xzf data/tafseer.tar.gz -C app/src/main/assets/pages
+
       - name: Build APK
         run: gradle assembleDebug
 
