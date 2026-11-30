@@ -20,6 +20,7 @@ jobs:
       name: github-pages
       url: ${{ steps.deployment.outputs.page_url }}
     runs-on: ubuntu-latest
+
     steps:
       - uses: actions/checkout@v4
 
@@ -27,9 +28,40 @@ jobs:
 
       - name: Prepare Website
         run: |
-          mkdir -p public
+          mkdir -p public/pages
           cp -a app/src/main/assets/. public/
           tar -xzf data/tafseer.tar.gz -C public/pages
+
+          python3 - <<'PY'
+          from pathlib import Path
+          import re
+
+          pattern = re.compile(r"""(["'`(=:\s])/(css|icon|js|pages|files|font)/""")
+          extensions = {".html", ".js", ".css", ".json"}
+
+          changed = 0
+
+          for path in Path("public").rglob("*"):
+              if not path.is_file():
+                  continue
+              if "tafseer" in path.parts:
+                  continue
+              if path.suffix.lower() not in extensions:
+                  continue
+
+              try:
+                  content = path.read_text(encoding="utf-8")
+              except (UnicodeDecodeError, OSError):
+                  continue
+
+              updated = pattern.sub(r"\1/quran.app/\2/", content)
+
+              if updated != content:
+                  path.write_text(updated, encoding="utf-8")
+                  changed += 1
+
+          print(f"تم ضبط المسارات في {changed} ملف")
+          PY
 
       - name: Upload Website
         uses: actions/upload-pages-artifact@v3
