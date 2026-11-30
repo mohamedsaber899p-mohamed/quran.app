@@ -36,7 +36,7 @@ jobs:
           from pathlib import Path
           import re
 
-          pattern = re.compile(r"""(["'`(=:\s])/(css|icon|js|pages|files|font)/""")
+          pattern = re.compile(r"""(["'`(=:\s])/(?!/|quran\.app/)(?=[A-Za-z0-9_.~-])""")
           extensions = {".html", ".js", ".css", ".json"}
 
           changed = 0
@@ -54,7 +54,7 @@ jobs:
               except (UnicodeDecodeError, OSError):
                   continue
 
-              updated = pattern.sub(r"\1/quran.app/\2/", content)
+              updated = pattern.sub(r"\1/quran.app/", content)
 
               if updated != content:
                   path.write_text(updated, encoding="utf-8")
