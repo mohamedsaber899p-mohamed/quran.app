@@ -60,14 +60,21 @@ jobs:
                   path.write_text(updated, encoding="utf-8")
                   changed += 1
 
-          # إصلاح صفحة فهرس التفاسير وحدها
-          tafseer_index = Path("public/pages/tafseer/index.html")
-          if tafseer_index.is_file():
-              content = tafseer_index.read_text(encoding="utf-8")
-              updated = pattern.sub(r"\1/quran.app/", content)
-              if updated != content:
-                  tafseer_index.write_text(updated, encoding="utf-8")
-                  print("تم إصلاح روابط فهرس التفاسير")
+
+          # إصلاح روابط صفحات التفاسير فقط
+          tafseer_dir = Path("public/pages/tafseer")
+          if tafseer_dir.is_dir():
+              for path in tafseer_dir.rglob("*"):
+                  if not path.is_file() or path.suffix.lower() not in extensions:
+                      continue
+                  try:
+                      content = path.read_text(encoding="utf-8")
+                  except (UnicodeDecodeError, OSError):
+                      continue
+                  updated = pattern.sub(r"\1/quran.app/", content)
+                  if updated != content:
+                      path.write_text(updated, encoding="utf-8")
+                      changed += 1
 
           print(f"تم ضبط المسارات في {changed} ملف")
           PY
