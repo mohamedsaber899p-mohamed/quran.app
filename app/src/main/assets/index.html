@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="ar" id="e_quran">
+<html lang="ar" id="e_quran" dir="rtl">
 
 <head>
     <meta charset="UTF-8">
@@ -7,20 +7,388 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name='robots' content='index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1'>
     <meta property="og:locale" content="ar_AR">
-    <meta property="og:type" content="website"> <!-- content="website" قم بتغييرها الى للمقالات -->
-    <meta property="og:title" content="المصحف الإلكتروني"> <!-- عنوان الصفحه -->
-    <meta property="og:site_name" content="المصحف الإلكتروني"> <!-- إسم الموقع -->
-    <meta property="og:image" content="/files/image/preview.png"/> <!-- صورة المعاينة للصفحة -->
-    <meta property="og:description" content=" .... موقع إسلامي" /> <!-- وصف الصفحة -->
-    <meta name="description" content=" .... موقع إسلامي" /> <!-- 2 وصف الصفحة -->
-    <title>المصحف الإلكتروني</title> <!-- إسم الموقع -->
-    <link rel="stylesheet" href="/css/header.css"> <!-- ملف الإستايل لـ الهيدر -->
-    <link rel="stylesheet" href="/css/footer.css"> <!-- ملف الإستايل لـ الفوتر -->
-    <link rel="stylesheet" href="/css/font.css"> <!-- ملف إستايل | الخطوط  -->
-    <link rel="stylesheet" href="/css/var.css" id="var"> <!-- ملف متغيرات الـ الإستايل -->
-    <link rel="stylesheet" href="/css/main.css"> <!-- ملف الإستايل الأساسي -->
-    <link rel="stylesheet" href="/css/home.css"> <!-- ملف الإستايل لـ الصفحة الرئيسية فقط -->
-    <link rel="icon" href="/icon/e-quran-black.png" type="image/png"> <!-- ايقونة المتصفح -->
+    <meta property="og:type" content="website">
+    <meta property="og:title" content="المصحف الإلكتروني">
+    <meta property="og:site_name" content="المصحف الإلكتروني">
+    <meta property="og:image" content="/files/image/preview.png"/>
+    <meta property="og:description" content=" .... موقع إسلامي" />
+    <meta name="description" content=" .... موقع إسلامي" />
+    <title>المصحف الإلكتروني</title>
+    <link rel="stylesheet" href="/css/header.css">
+    <link rel="stylesheet" href="/css/footer.css">
+    <link rel="stylesheet" href="/css/font.css">
+    <link rel="stylesheet" href="/css/var.css" id="var">
+    <link rel="stylesheet" href="/css/main.css">
+    <link rel="stylesheet" href="/css/home.css">
+    <link rel="icon" href="/icon/e-quran-black.png" type="image/png">
+
+    <style>
+        :root {
+            --q-night-bg: #070d0c;
+            --q-night-surface: #0d1916;
+            --q-night-card: #12231f;
+            --q-night-border: rgba(34, 197, 148, 0.22);
+            --q-emerald: #0b6e52;
+            --q-emerald-bright: #14a379;
+            --q-gold: #d4af37;
+            --q-text: #eef7f4;
+            --q-muted: #9eb8b0;
+            --q-user-bg: rgba(20, 163, 121, 0.18);
+            --q-user-border: rgba(20, 163, 121, 0.45);
+            --q-danger: #e11d48;
+        }
+
+        .qai-fab {
+            position: fixed;
+            bottom: 20px;
+            left: 20px;
+            z-index: 9990;
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            padding: 12px 18px;
+            border-radius: 999px;
+            border: 1px solid rgba(212, 175, 55, 0.48);
+            background: linear-gradient(135deg, #09261e, #0d4b39);
+            color: var(--q-text);
+            font-family: var(--font1, system-ui, -apple-system, "Segoe UI", Tahoma, sans-serif);
+            font-size: 14px;
+            font-weight: 700;
+            cursor: pointer;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.55), 0 0 0 1px rgba(20, 163, 121, 0.18);
+            backdrop-filter: blur(12px);
+            transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
+        }
+
+        .qai-fab:hover {
+            transform: translateY(-2px);
+            border-color: var(--q-gold);
+            box-shadow: 0 14px 34px rgba(0, 0, 0, 0.65), 0 0 18px rgba(20, 163, 121, 0.28);
+        }
+
+        .qai-fab-star {
+            width: 26px;
+            height: 26px;
+            border-radius: 50%;
+            display: grid;
+            place-items: center;
+            background: rgba(212, 175, 55, 0.16);
+            color: var(--q-gold);
+            font-size: 14px;
+        }
+
+        .qai-backdrop {
+            position: fixed;
+            inset: 0;
+            z-index: 9999;
+            background: rgba(2, 7, 6, 0.76);
+            backdrop-filter: blur(8px);
+            display: none;
+            align-items: center;
+            justify-content: center;
+            padding: 14px;
+            font-family: var(--font1, system-ui, -apple-system, "Segoe UI", Tahoma, sans-serif);
+        }
+
+        .qai-backdrop.open {
+            display: flex;
+        }
+
+        .qai-modal {
+            width: min(720px, 100%);
+            height: min(780px, 92dvh);
+            background: linear-gradient(180deg, var(--q-night-surface) 0%, var(--q-night-bg) 100%);
+            color: var(--q-text);
+            border-radius: 22px;
+            border: 1px solid var(--q-night-border);
+            box-shadow: 0 24px 70px rgba(0, 0, 0, 0.78), inset 0 1px 0 rgba(255, 255, 255, 0.06);
+            display: flex;
+            flex-direction: column;
+            overflow: hidden;
+            animation: qaiPop 0.2s ease-out;
+        }
+
+        @keyframes qaiPop {
+            from {
+                opacity: 0;
+                transform: translateY(10px) scale(0.985);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0) scale(1);
+            }
+        }
+
+        .qai-modal-head {
+            padding: 14px 16px;
+            background: linear-gradient(90deg, rgba(11, 110, 82, 0.34), rgba(13, 25, 22, 0.92));
+            border-bottom: 1px solid var(--q-night-border);
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 10px;
+        }
+
+        .qai-head-info {
+            display: flex;
+            align-items: center;
+            gap: 11px;
+        }
+
+        .qai-head-icon {
+            width: 38px;
+            height: 38px;
+            border-radius: 12px;
+            display: grid;
+            place-items: center;
+            background: rgba(20, 163, 121, 0.16);
+            border: 1px solid rgba(212, 175, 55, 0.42);
+            color: var(--q-gold);
+            font-size: 18px;
+        }
+
+        .qai-head-title {
+            margin: 0;
+            font-size: 16px;
+            font-weight: 700;
+            color: var(--q-text);
+        }
+
+        .qai-head-sub {
+            font-size: 12px;
+            color: var(--q-muted);
+            margin-top: 2px;
+        }
+
+        .qai-head-controls {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .qai-pill {
+            font-size: 11.5px;
+            padding: 5px 10px;
+            border-radius: 999px;
+            background: rgba(20, 163, 121, 0.14);
+            border: 1px solid rgba(20, 163, 121, 0.32);
+            color: #7ee8c7;
+            font-weight: 600;
+            white-space: nowrap;
+        }
+
+        .qai-icon-btn {
+            border: 1px solid var(--q-night-border);
+            background: rgba(255, 255, 255, 0.05);
+            color: var(--q-text);
+            border-radius: 10px;
+            padding: 7px 10px;
+            font-family: inherit;
+            font-size: 12.5px;
+            cursor: pointer;
+            transition: background 0.2s ease, border-color 0.2s ease;
+        }
+
+        .qai-icon-btn:hover {
+            background: rgba(255, 255, 255, 0.11);
+            border-color: rgba(212, 175, 55, 0.45);
+        }
+
+        .qai-close-btn {
+            width: 34px;
+            height: 34px;
+            border-radius: 10px;
+            border: 1px solid rgba(255, 255, 255, 0.12);
+            background: rgba(255, 255, 255, 0.06);
+            color: #fff;
+            font-size: 19px;
+            line-height: 1;
+            cursor: pointer;
+        }
+
+        .qai-close-btn:hover {
+            background: rgba(225, 29, 72, 0.25);
+            border-color: rgba(225, 29, 72, 0.55);
+        }
+
+        .qai-messages {
+            flex: 1;
+            overflow-y: auto;
+            padding: 16px;
+            display: flex;
+            flex-direction: column;
+            gap: 11px;
+            background: radial-gradient(circle at top, rgba(20, 163, 121, 0.07), transparent 60%);
+        }
+
+        .qai-bubble {
+            max-width: 86%;
+            padding: 11px 14px;
+            border-radius: 16px;
+            font-size: 14px;
+            line-height: 1.75;
+            word-wrap: break-word;
+            white-space: pre-wrap;
+        }
+
+        .qai-bubble.user {
+            align-self: flex-start;
+            background: var(--q-user-bg);
+            border: 1px solid var(--q-user-border);
+            color: var(--q-text);
+            border-bottom-right-radius: 4px;
+        }
+
+        .qai-bubble.bot {
+            align-self: flex-end;
+            background: var(--q-night-card);
+            border: 1px solid var(--q-night-border);
+            color: var(--q-text);
+            border-bottom-left-radius: 4px;
+        }
+
+        .qai-bubble img {
+            max-width: 100%;
+            max-height: 220px;
+            border-radius: 11px;
+            margin-top: 8px;
+            display: block;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .qai-bubble audio {
+            width: 100%;
+            margin-top: 8px;
+            display: block;
+            filter: invert(0.92) hue-rotate(135deg);
+        }
+
+        .qai-chips {
+            display: flex;
+            gap: 8px;
+            flex-wrap: wrap;
+            padding: 0 16px 8px;
+        }
+
+        .qai-chips:empty {
+            display: none;
+            padding: 0;
+        }
+
+        .qai-chip {
+            display: inline-flex;
+            align-items: center;
+            gap: 7px;
+            padding: 5px 11px;
+            border-radius: 999px;
+            font-size: 12px;
+            background: rgba(20, 163, 121, 0.14);
+            border: 1px solid rgba(20, 163, 121, 0.35);
+            color: var(--q-text);
+        }
+
+        .qai-chip button {
+            border: none;
+            background: transparent;
+            color: #fda4af;
+            font-size: 15px;
+            font-weight: 700;
+            cursor: pointer;
+            line-height: 1;
+        }
+
+        .qai-composer {
+            padding: 12px 14px 14px;
+            background: rgba(9, 17, 15, 0.95);
+            border-top: 1px solid var(--q-night-border);
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            flex-wrap: wrap;
+        }
+
+        .qai-field {
+            flex: 1;
+            min-width: 165px;
+            padding: 10px 13px;
+            border-radius: 12px;
+            border: 1px solid rgba(255, 255, 255, 0.14);
+            background: var(--q-night-card);
+            color: var(--q-text);
+            font-family: inherit;
+            font-size: 14px;
+            outline: none;
+            transition: border-color 0.2s ease, box-shadow 0.2s ease;
+        }
+
+        .qai-field::placeholder {
+            color: var(--q-muted);
+        }
+
+        .qai-field:focus {
+            border-color: var(--q-emerald-bright);
+            box-shadow: 0 0 0 3px rgba(20, 163, 121, 0.16);
+        }
+
+        .qai-action {
+            padding: 10px 13px;
+            border-radius: 12px;
+            border: 1px solid rgba(255, 255, 255, 0.14);
+            background: var(--q-night-card);
+            color: var(--q-text);
+            font-family: inherit;
+            font-size: 13px;
+            font-weight: 600;
+            cursor: pointer;
+            white-space: nowrap;
+            transition: transform 0.15s ease, background 0.2s ease, border-color 0.2s ease;
+        }
+
+        .qai-action:hover {
+            border-color: var(--q-emerald-bright);
+            background: rgba(20, 163, 121, 0.15);
+        }
+
+        .qai-action.send {
+            background: linear-gradient(135deg, var(--q-emerald), var(--q-emerald-bright));
+            border-color: rgba(212, 175, 55, 0.35);
+            color: #ffffff;
+        }
+
+        .qai-action.send:hover {
+            filter: brightness(1.08);
+        }
+
+        .qai-action.recording {
+            background: var(--q-danger);
+            border-color: #fda4af;
+            color: #ffffff;
+        }
+
+        @media (max-width: 600px) {
+            .qai-fab {
+                bottom: 14px;
+                left: 14px;
+                padding: 11px 15px;
+                font-size: 13px;
+            }
+
+            .qai-backdrop {
+                padding: 0;
+            }
+
+            .qai-modal {
+                width: 100%;
+                height: 100dvh;
+                border-radius: 0;
+                border: none;
+            }
+
+            .qai-bubble {
+                max-width: 92%;
+            }
+        }
+    </style>
 </head>
 
 <body>
@@ -205,6 +573,256 @@
     <footer id="footer">
         <!-- مربوط بالجافاسكربت -->
     </footer>
+
+    <!-- زر فتح النافذة المنبثقة -->
+    <button type="button" class="qai-fab" id="openAiBtn" aria-label="فتح مساعد الذكاء الاصطناعي">
+        <span class="qai-fab-star">✦</span>
+        <span>مساعد القرآن</span>
+    </button>
+
+    <!-- نافذة منبثقة داكنة للمساعد -->
+    <div class="qai-backdrop" id="aiModalBackdrop" role="dialog" aria-modal="true" aria-labelledby="aiModalTitle">
+        <div class="qai-modal">
+            <div class="qai-modal-head">
+                <div class="qai-head-info">
+                    <div class="qai-head-icon">✦</div>
+                    <div>
+                        <h2 class="qai-head-title" id="aiModalTitle">مساعد المصحف الإلكتروني</h2>
+                        <div class="qai-head-sub">نص • صورة • ريكورد صوتي</div>
+                    </div>
+                </div>
+                <div class="qai-head-controls">
+                    <span class="qai-pill" id="statusText">جاهز</span>
+                    <button type="button" class="qai-icon-btn" id="clearBtn">جديد</button>
+                    <button type="button" class="qai-close-btn" id="closeAiBtn" aria-label="إغلاق النافذة">×</button>
+                </div>
+            </div>
+
+            <div class="qai-messages" id="chatBox">
+                <div class="qai-bubble bot">أهلاً بك في المصحف الإلكتروني! اكتب سؤالك، أو أرفق صورة، أو سجّل ريكورد صوتي وسأرد عليك.</div>
+            </div>
+
+            <div class="qai-chips" id="attachmentsBar"></div>
+
+            <div class="qai-composer">
+                <input type="file" id="imageInput" accept="image/*" hidden />
+                <button type="button" class="qai-action" id="imgBtn">صورة</button>
+                <button type="button" class="qai-action" id="micBtn">ريكورد</button>
+                <input type="text" class="qai-field" id="promptInput" placeholder="اكتب رسالتك هنا..." />
+                <button type="button" class="qai-action send" id="sendBtn">إرسال</button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        const WORKER_URL = "https://a.kareeme.workers.dev";
+
+        const openAiBtn = document.getElementById("openAiBtn");
+        const closeAiBtn = document.getElementById("closeAiBtn");
+        const aiModalBackdrop = document.getElementById("aiModalBackdrop");
+        const chatBox = document.getElementById("chatBox");
+        const promptInput = document.getElementById("promptInput");
+        const sendBtn = document.getElementById("sendBtn");
+        const imgBtn = document.getElementById("imgBtn");
+        const imageInput = document.getElementById("imageInput");
+        const micBtn = document.getElementById("micBtn");
+        const clearBtn = document.getElementById("clearBtn");
+        const attachmentsBar = document.getElementById("attachmentsBar");
+        const statusText = document.getElementById("statusText");
+
+        let attachedImage = null;
+        let recordedAudio = null;
+        let mediaRecorder = null;
+        let audioChunks = [];
+        let isRecording = false;
+
+        function openModal() {
+            aiModalBackdrop.classList.add("open");
+            setTimeout(() => promptInput.focus(), 60);
+        }
+
+        function closeModal() {
+            aiModalBackdrop.classList.remove("open");
+        }
+
+        openAiBtn.addEventListener("click", openModal);
+        closeAiBtn.addEventListener("click", closeModal);
+        aiModalBackdrop.addEventListener("click", (e) => {
+            if (e.target === aiModalBackdrop) closeModal();
+        });
+        document.addEventListener("keydown", (e) => {
+            if (e.key === "Escape" && aiModalBackdrop.classList.contains("open")) {
+                closeModal();
+            }
+        });
+
+        function setStatus(text) {
+            statusText.textContent = text;
+        }
+
+        function appendMessage(role, text, media = {}) {
+            const div = document.createElement("div");
+            div.className = `qai-bubble ${role}`;
+            if (text) {
+                const p = document.createElement("div");
+                p.textContent = text;
+                div.appendChild(p);
+            }
+            if (media.imageUrl) {
+                const img = document.createElement("img");
+                img.src = media.imageUrl;
+                img.alt = "صورة مرفقة";
+                div.appendChild(img);
+            }
+            if (media.audioUrl) {
+                const audio = document.createElement("audio");
+                audio.controls = true;
+                audio.src = media.audioUrl;
+                div.appendChild(audio);
+            }
+            chatBox.appendChild(div);
+            chatBox.scrollTop = chatBox.scrollHeight;
+        }
+
+        function renderAttachments() {
+            attachmentsBar.innerHTML = "";
+            if (attachedImage) {
+                const chip = document.createElement("span");
+                chip.className = "qai-chip";
+                chip.innerHTML = `<span>صورة: ${attachedImage.name}</span><button type="button" id="rmImg" aria-label="حذف الصورة">×</button>`;
+                attachmentsBar.appendChild(chip);
+                document.getElementById("rmImg").onclick = () => {
+                    attachedImage = null;
+                    renderAttachments();
+                };
+            }
+            if (recordedAudio) {
+                const chip = document.createElement("span");
+                chip.className = "qai-chip";
+                chip.innerHTML = `<span>ريكورد صوتي جاهز</span><button type="button" id="rmAud" aria-label="حذف الريكورد">×</button>`;
+                attachmentsBar.appendChild(chip);
+                document.getElementById("rmAud").onclick = () => {
+                    recordedAudio = null;
+                    renderAttachments();
+                };
+            }
+        }
+
+        clearBtn.addEventListener("click", () => {
+            attachedImage = null;
+            recordedAudio = null;
+            renderAttachments();
+            chatBox.innerHTML = `<div class="qai-bubble bot">أهلاً بك في المصحف الإلكتروني! اكتب سؤالك، أو أرفق صورة، أو سجّل ريكورد صوتي وسأرد عليك.</div>`;
+            setStatus("جاهز");
+        });
+
+        imgBtn.addEventListener("click", () => imageInput.click());
+
+        imageInput.addEventListener("change", (e) => {
+            const file = e.target.files?.[0];
+            if (!file) return;
+            const reader = new FileReader();
+            reader.onload = () => {
+                const dataUrl = reader.result;
+                const base64 = dataUrl.split(",")[1];
+                attachedImage = {
+                    base64,
+                    mimeType: file.type || "image/jpeg",
+                    dataUrl,
+                    name: file.name
+                };
+                renderAttachments();
+            };
+            reader.readAsDataURL(file);
+            imageInput.value = "";
+        });
+
+        micBtn.addEventListener("click", async () => {
+            if (!isRecording) {
+                try {
+                    const stream = await navigator.mediaDevices.getUserMedia({ audio: true });
+                    audioChunks = [];
+                    mediaRecorder = new MediaRecorder(stream);
+                    mediaRecorder.ondataavailable = (ev) => {
+                        if (ev.data.size > 0) audioChunks.push(ev.data);
+                    };
+                    mediaRecorder.onstop = () => {
+                        const mimeType = mediaRecorder.mimeType || "audio/webm";
+                        const blob = new Blob(audioChunks, { type: mimeType });
+                        const blobUrl = URL.createObjectURL(blob);
+                        const reader = new FileReader();
+                        reader.onload = () => {
+                            const base64 = reader.result.split(",")[1];
+                            recordedAudio = { base64, mimeType, blobUrl };
+                            renderAttachments();
+                        };
+                        reader.readAsDataURL(blob);
+                        stream.getTracks().forEach((t) => t.stop());
+                    };
+                    mediaRecorder.start();
+                    isRecording = true;
+                    micBtn.classList.add("recording");
+                    micBtn.textContent = "إيقاف";
+                    setStatus("جاري التسجيل...");
+                } catch (err) {
+                    appendMessage("bot", "تعذر الوصول للميكروفون. تأكد من إعطاء صلاحية الميكروفون للتطبيق.");
+                }
+            } else {
+                mediaRecorder.stop();
+                isRecording = false;
+                micBtn.classList.remove("recording");
+                micBtn.textContent = "ريكورد";
+                setStatus("جاهز");
+            }
+        });
+
+        async function sendMessage() {
+            const text = promptInput.value.trim();
+            if (!text && !attachedImage && !recordedAudio) return;
+
+            appendMessage("user", text, {
+                imageUrl: attachedImage?.dataUrl,
+                audioUrl: recordedAudio?.blobUrl
+            });
+
+            const payload = {
+                prompt: text,
+                image: attachedImage ? { base64: attachedImage.base64, mimeType: attachedImage.mimeType } : null,
+                audio: recordedAudio ? { base64: recordedAudio.base64, mimeType: recordedAudio.mimeType } : null
+            };
+
+            promptInput.value = "";
+            attachedImage = null;
+            recordedAudio = null;
+            renderAttachments();
+            sendBtn.disabled = true;
+            setStatus("جاري التفكير...");
+
+            try {
+                const res = await fetch(WORKER_URL, {
+                    method: "POST",
+                    headers: { "Content-Type": "application/json" },
+                    body: JSON.stringify(payload)
+                });
+                const data = await res.json();
+                if (!res.ok) {
+                    throw new Error(data.error || "حدث خطأ من السيرفر الوسيط");
+                }
+                appendMessage("bot", data.reply || "لم يصل رد نصي.");
+                setStatus("جاهز");
+            } catch (err) {
+                appendMessage("bot", "خطأ: " + err.message);
+                setStatus("خطأ");
+            } finally {
+                sendBtn.disabled = false;
+            }
+        }
+
+        sendBtn.addEventListener("click", sendMessage);
+        promptInput.addEventListener("keydown", (e) => {
+            if (e.key === "Enter") sendMessage();
+        });
+    </script>
 
 </body>
 
