@@ -1497,6 +1497,51 @@
 
 /* End iPhone Liquid Glass UI */
 
+
+        /* ضبط حجم الزر العائم وربطه بـ icon/ai-assistant.png بدون شارة زائدة */
+        .qai-fab,
+        .qai-wrap .qai-fab {
+            position: fixed !important;
+            left: max(14px, env(safe-area-inset-left)) !important;
+            bottom: max(16px, env(safe-area-inset-bottom)) !important;
+            width: 44px !important;
+            height: 44px !important;
+            min-width: 44px !important;
+            padding: 2px !important;
+            border-radius: 13px !important;
+            border: 1.5px solid rgba(245, 224, 169, 0.92) !important;
+            background: linear-gradient(145deg, #e8d39a, #0a7258 50%, #063c30) !important;
+            box-shadow: 0 6px 18px rgba(0, 0, 0, 0.35) !important;
+            overflow: hidden !important;
+            z-index: 9985 !important;
+        }
+        .qai-fab::after,
+        .qai-wrap .qai-fab::after {
+            content: none !important;
+            display: none !important;
+        }
+        .qai-fab img {
+            width: 100% !important;
+            height: 100% !important;
+            object-fit: cover !important;
+            border-radius: 10px !important;
+            display: block !important;
+        }
+        @media (max-width: 600px) {
+            .qai-fab,
+            .qai-wrap .qai-fab {
+                width: 40px !important;
+                height: 40px !important;
+                min-width: 40px !important;
+                left: 12px !important;
+                bottom: max(14px, env(safe-area-inset-bottom)) !important;
+                border-radius: 12px !important;
+            }
+            .qai-fab img {
+                border-radius: 9px !important;
+            }
+        }
+
 </style>
 </head>
 
