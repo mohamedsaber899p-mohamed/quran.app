@@ -634,7 +634,7 @@
 
         /* هوية أيقونة مساعد المصحف */
         .qai-fab {
-            background: #063c30 url("icon/ai-assistant.png") center/cover no-repeat;
+            background: linear-gradient(145deg,#e8d39a,#0a7258 48%,#063c30);
             border: 2px solid rgba(232, 197, 112, .9);
             border-radius: 19px;
             box-shadow: 0 9px 28px rgba(0,0,0,.48), 0 0 0 3px rgba(5,74,57,.32), inset 0 1px 0 rgba(255,255,255,.55);
@@ -676,10 +676,828 @@
             .qai-input { font-size:13px; padding:10px; }
             .qai-sub { font-size:10px; }
         }
+        .qai-welcome-note { color:#b7c9c1; font-size:12px; line-height:1.8; padding:0 15px 9px; text-align:center; }
+        .qai-msg-foot { display:flex; gap:8px; flex-wrap:wrap; }
+        .qai-copy, .qai-speak { border:1px solid rgba(226,197,119,.25); background:rgba(255,255,255,.045); color:#e8d69e; border-radius:9px; padding:6px 10px; font:inherit; font-size:11px; cursor:pointer; }
+        .qai-copy:hover, .qai-speak:hover { background:rgba(16,185,129,.16); }
+        .qai-icon-btn:disabled { opacity:.45; cursor:not-allowed; }
+        .qai-fab::after { content:"AI"; position:absolute; bottom:-7px; right:-6px; font:800 9px system-ui; color:#092c22; background:#f3d78f; border:1px solid #fff0c2; border-radius:7px; padding:2px 5px; }
+        .qai-modal { padding-bottom:env(safe-area-inset-bottom); }
         @media (prefers-reduced-motion: reduce) {
             .qai-wrap *, .qai-wrap *::before, .qai-wrap *::after { animation-duration:.01ms !important; animation-iteration-count:1 !important; scroll-behavior:auto !important; transition-duration:.01ms !important; }
         }
-    </style>
+
+
+        /* ===== الهوية البصرية الجديدة لمساعد المصحف ===== */
+        .qai-wrap {
+            --q-bg:#071511;
+            --q-card:rgba(255,255,255,.065);
+            --q-border:rgba(172,211,190,.16);
+            --q-text:#f4faf6;
+            --q-muted:#9fb6aa;
+            --q-em-1:#08745a;
+            --q-em-2:#12a879;
+            --q-em-3:#6ee7b7;
+            --q-gold-1:#d8bd78;
+            --q-gold-2:#f1dfad;
+            color-scheme:dark;
+        }
+        .qai-fab {
+            left: max(18px, env(safe-area-inset-left));
+            bottom: max(20px, env(safe-area-inset-bottom));
+            width:62px;height:62px;border-radius:21px;
+            padding:4px;
+            background:linear-gradient(145deg,#e8d39a,#0a7258 48%,#063c30);
+            border:1px solid rgba(245,224,169,.9);
+            box-shadow:0 12px 32px rgba(0,0,0,.42),0 0 0 5px rgba(8,116,90,.13);
+            overflow:visible;
+        }
+        .qai-fab img { border-radius:16px; }
+        .qai-fab::after {
+            content:"AI";bottom:-5px;right:-7px;
+            color:#08271e;background:#e9d49a;border:2px solid #092b21;
+            border-radius:8px;padding:2px 6px;font-size:9px;letter-spacing:.4px;
+        }
+        .qai-backdrop {
+            padding:20px;
+            background:rgba(1,10,7,.76);
+            backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);
+        }
+        .qai-modal {
+            width:min(780px,100%);height:min(850px,90dvh);
+            border-radius:28px;
+            background:linear-gradient(155deg,rgba(10,37,28,.985),rgba(5,17,13,.99) 58%,rgba(8,29,22,.99));
+            border:1px solid rgba(205,179,111,.32);
+            box-shadow:0 34px 100px rgba(0,0,0,.62),0 0 0 1px rgba(255,255,255,.025),0 18px 60px rgba(0,100,72,.12);
+        }
+        .qai-mesh { opacity:.52; }
+        .qai-orb { filter:blur(90px);opacity:.19;animation:none; }
+        .qai-orb-1 { background:#0b9b70; }
+        .qai-orb-2 { background:#b89a55; }
+        .qai-orb-3 { background:#08745a; }
+        .qai-head {
+            padding:17px 20px;
+            background:rgba(5,24,18,.88);
+            border-bottom:1px solid rgba(216,189,120,.17);
+        }
+        .qai-head-avatar {
+            width:48px;height:48px;padding:2px;border-radius:16px;
+            background:linear-gradient(145deg,#f1dfad,#138365 55%,#f1dfad);
+            border:0;box-shadow:0 5px 18px rgba(0,0,0,.24);
+        }
+        .qai-head-avatar img { border-radius:13px; }
+        .qai-title {
+            color:#f3e6c3;background:none;-webkit-text-fill-color:initial;
+            font-size:16px;letter-spacing:.1px;
+        }
+        .qai-sub { color:#91aa9e;font-size:11px; }
+        .qai-status {
+            color:#a9f0d0;background:rgba(22,142,101,.13);
+            border-color:rgba(110,231,183,.22);font-size:10px;
+        }
+        .qai-status::before { box-shadow:0 0 7px #42d69b; }
+        .qai-ghost,.qai-close {
+            border-color:rgba(255,255,255,.12);background:rgba(255,255,255,.045);
+            color:#d9e8df;border-radius:11px;
+        }
+        .qai-ghost:hover { background:rgba(22,142,101,.18);border-color:rgba(110,231,183,.35); }
+        .qai-close { width:36px;height:36px;font-size:22px; }
+        .qai-body {
+            padding:22px 22px 18px;gap:15px;
+            scrollbar-color:rgba(110,231,183,.24) transparent;
+        }
+        .qai-msg {
+            max-width:min(84%,620px);padding:13px 16px;
+            border-radius:19px;font-size:14px;line-height:1.9;
+            box-shadow:0 7px 22px rgba(0,0,0,.12);backdrop-filter:none;
+        }
+        .qai-msg.bot {
+            color:#eaf4ee;background:linear-gradient(145deg,rgba(21,55,42,.94),rgba(13,39,29,.96));
+            border:1px solid rgba(166,208,183,.13);border-bottom-left-radius:6px;
+        }
+        .qai-msg.user {
+            color:#f5fff9;background:linear-gradient(145deg,#087957,#07533f);
+            border:1px solid rgba(110,231,183,.24);border-bottom-right-radius:6px;
+            box-shadow:0 8px 24px rgba(0,91,63,.18);
+        }
+        .qai-msg a { color:#f0d99e;text-decoration:underline;text-underline-offset:3px; }
+        .qai-msg img { border-radius:14px;border-color:rgba(255,255,255,.12); }
+        .qai-msg audio { filter:none; }
+        .qai-copy,.qai-speak {
+            color:#d9c58f;border-color:rgba(216,189,120,.2);
+            background:rgba(255,255,255,.045);border-radius:10px;
+        }
+        .qai-quick { padding:0 20px 13px;gap:9px; }
+        .qai-qbtn {
+            color:#dcebe2;background:rgba(255,255,255,.045);
+            border:1px solid rgba(173,207,187,.16);border-radius:12px;
+            padding:8px 13px;font-size:12px;
+        }
+        .qai-qbtn:hover { color:#f6e6bd;background:rgba(15,126,91,.2);border-color:rgba(110,231,183,.3);transform:translateY(-1px); }
+        .qai-chips { padding:0 20px 10px; }
+        .qai-chip { color:#c9f6df;background:rgba(16,137,94,.16);border-color:rgba(110,231,183,.24); }
+        .qai-foot {
+            padding:15px 17px calc(15px + env(safe-area-inset-bottom));
+            background:rgba(4,19,14,.94);border-top:1px solid rgba(216,189,120,.14);gap:9px;
+        }
+        .qai-icon-btn {
+            width:44px;height:44px;border-radius:14px;
+            color:#c8e6d6;background:rgba(255,255,255,.055);
+            border:1px solid rgba(173,207,187,.17);
+        }
+        .qai-icon-btn:hover { color:#fff;background:rgba(16,137,94,.2);border-color:rgba(110,231,183,.35); }
+        .qai-input {
+            min-width:0;height:46px;padding:0 16px;border-radius:15px;
+            color:#f5fbf7;background:rgba(255,255,255,.065);
+            border:1px solid rgba(173,207,187,.18);font-size:14px;
+        }
+        .qai-input::placeholder { color:#829b8e; }
+        .qai-input:focus { border-color:rgba(110,231,183,.58);box-shadow:0 0 0 3px rgba(16,137,94,.13);background:rgba(255,255,255,.08); }
+        .qai-send-btn {
+            min-width:76px;height:46px;padding:0 19px;border:0;border-radius:14px;
+            color:#09281e;background:linear-gradient(135deg,#e8d39a,#c5a95f);
+            font-family:inherit;font-size:13px;font-weight:800;
+            box-shadow:0 5px 15px rgba(190,157,82,.16);transition:transform .18s,filter .18s;
+        }
+        .qai-send-btn:hover { filter:brightness(1.07);transform:translateY(-1px); }
+        .qai-send-btn:disabled { opacity:.45;box-shadow:none; }
+        @media(max-width:600px) {
+            .qai-fab { width:58px;height:58px;left:14px;bottom:max(16px,env(safe-area-inset-bottom));border-radius:19px; }
+            .qai-backdrop { padding:0; }
+            .qai-modal { width:100%;height:100dvh;max-height:100dvh;border:0;border-radius:0; }
+            .qai-head { padding:13px 12px; }
+            .qai-head-avatar { width:42px;height:42px; }
+            .qai-title { font-size:14px; }
+            .qai-sub { font-size:9px; }
+            .qai-status { padding:5px 7px;font-size:9px; }
+            .qai-ghost { padding:7px 9px;font-size:11px; }
+            .qai-close { width:32px;height:32px; }
+            .qai-body { padding:17px 12px 13px;gap:12px; }
+            .qai-msg { max-width:91%;padding:11px 13px;font-size:13px; }
+            .qai-quick { padding:0 12px 11px; }
+            .qai-qbtn { padding:8px 11px;font-size:11px; }
+            .qai-foot { padding:10px 9px calc(10px + env(safe-area-inset-bottom));gap:6px; }
+            .qai-icon-btn { width:38px;height:40px;border-radius:12px; }
+            .qai-input { height:42px;padding:0 10px;font-size:12px;border-radius:12px; }
+            .qai-send-btn { min-width:58px;height:42px;padding:0 10px;border-radius:12px;font-size:12px; }
+        }
+        @media(min-width:601px) and (max-height:650px) {
+            .qai-modal { height:94dvh; }
+            .qai-head { padding:10px 16px; }
+            .qai-body { padding:12px 18px; }
+        }
+
+
+        /* WhatsApp-inspired chat skin: familiar layout, colors and spacing */
+        .qai-wrap {
+            --q-bg: #0b141a;
+            --q-card: #202c33;
+            --q-border: #2a3942;
+            --q-text: #e9edef;
+            --q-muted: #8696a0;
+            --q-em-1: #075e54;
+            --q-em-2: #128c7e;
+            --q-em-3: #25d366;
+            --q-gold-1: #25d366;
+            font-family: Arial, Tahoma, sans-serif;
+        }
+        .qai-backdrop {
+            background: rgba(0,0,0,.62);
+            backdrop-filter: blur(3px);
+            -webkit-backdrop-filter: blur(3px);
+            padding: 18px;
+        }
+        .qai-modal {
+            width: min(900px, 100%);
+            height: min(850px, 94dvh);
+            border: 1px solid #26343b;
+            border-radius: 12px;
+            background: #0b141a;
+            box-shadow: 0 18px 60px rgba(0,0,0,.55);
+            animation: qaiModalPop .18s ease-out;
+        }
+        .qai-mesh { display:none; }
+        .qai-head {
+            min-height: 64px;
+            padding: 10px 16px;
+            background: #202c33;
+            border: 0;
+            border-bottom: 1px solid #2a3942;
+            backdrop-filter: none;
+        }
+        .qai-head-avatar {
+            width: 42px;
+            height: 42px;
+            border-radius: 50%;
+            border: 0;
+            background: #33434b;
+            box-shadow: none;
+            overflow: hidden;
+        }
+        .qai-head-avatar img { border-radius: 50%; }
+        .qai-title {
+            color: #e9edef;
+            background: none;
+            -webkit-text-fill-color: #e9edef;
+            font-size: 16px;
+            font-weight: 600;
+        }
+        .qai-sub {
+            color: #aebac1;
+            font-size: 12px;
+            margin-top: 3px;
+        }
+        .qai-status {
+            color: #25d366;
+            background: transparent;
+            border: 0;
+            padding: 0 5px;
+            font-size: 11px;
+        }
+        .qai-ghost {
+            color: #c7d1d7;
+            background: transparent;
+            border: 1px solid #40515a;
+            border-radius: 18px;
+            padding: 6px 12px;
+        }
+        .qai-ghost:hover { background:#2a3942; border-color:#53656e; }
+        .qai-close {
+            color: #c7d1d7;
+            background: transparent;
+            border: 0;
+            border-radius: 50%;
+            font-size: 24px;
+        }
+        .qai-close:hover { background:#35434b; border:0; transform:none; }
+        .qai-body {
+            position: relative;
+            background-color: #0b141a;
+            background-image:
+              radial-gradient(circle at 18% 20%, rgba(38,55,64,.28) 0 1px, transparent 1.5px),
+              radial-gradient(circle at 76% 68%, rgba(38,55,64,.22) 0 1px, transparent 1.5px),
+              linear-gradient(135deg, rgba(16,29,36,.35), rgba(7,18,23,.2));
+            background-size: 34px 34px, 43px 43px, auto;
+            padding: 18px clamp(12px, 4vw, 42px);
+            gap: 8px;
+            scrollbar-color: #37474f transparent;
+        }
+        .qai-msg {
+            position: relative;
+            max-width: min(78%, 650px);
+            padding: 8px 11px;
+            border: 0;
+            border-radius: 8px;
+            font-size: 14px;
+            line-height: 1.65;
+            color: #e9edef;
+            box-shadow: 0 1px 1px rgba(0,0,0,.18);
+            backdrop-filter: none;
+            -webkit-backdrop-filter: none;
+        }
+        .qai-msg.user {
+            align-self: flex-start;
+            background: #005c4b;
+            border-radius: 8px 8px 2px 8px;
+            color: #e9edef;
+            box-shadow: 0 1px 1px rgba(0,0,0,.2);
+        }
+        .qai-msg.bot {
+            align-self: flex-end;
+            background: #202c33;
+            border-radius: 8px 8px 8px 2px;
+            color: #e9edef;
+            border: 0;
+            box-shadow: 0 1px 1px rgba(0,0,0,.2);
+        }
+        .qai-msg a { color:#53bdeb; }
+        .qai-msg img {
+            border: 0;
+            border-radius: 7px;
+            max-height: 300px;
+        }
+        .qai-msg audio { filter:none; }
+        .qai-msg-foot { margin-top:6px; }
+        .qai-copy,.qai-speak {
+            color:#b7c6ce;
+            background:rgba(255,255,255,.05);
+            border:1px solid rgba(255,255,255,.08);
+            border-radius:6px;
+        }
+        .qai-typing span { background:#aebac1; }
+        .qai-quick {
+            padding: 8px 14px 10px;
+            background:#0b141a;
+            gap:7px;
+        }
+        .qai-qbtn {
+            color:#cbd5db;
+            background:#202c33;
+            border:1px solid #2a3942;
+            border-radius:18px;
+            padding:7px 12px;
+        }
+        .qai-qbtn:hover {
+            color:#fff;
+            background:#2a3942;
+            border-color:#40515a;
+            transform:none;
+        }
+        .qai-chips { padding: 0 14px 8px; background:#0b141a; }
+        .qai-chip {
+            color:#d7f7e8;
+            background:#174b40;
+            border:1px solid #246657;
+            border-radius:8px;
+        }
+        .qai-foot {
+            padding: 10px 12px calc(10px + env(safe-area-inset-bottom));
+            background:#0b141a;
+            border:0;
+            gap:8px;
+        }
+        .qai-icon-btn {
+            width:42px;
+            height:42px;
+            color:#aebac1;
+            background:#202c33;
+            border:0;
+            border-radius:50%;
+        }
+        .qai-icon-btn:hover {
+            color:#e9edef;
+            background:#2a3942;
+            border:0;
+            transform:none;
+        }
+        .qai-icon-btn.rec { background:#b3261e; color:#fff; }
+        .qai-input {
+            height:44px;
+            min-width:0;
+            padding:0 16px;
+            color:#e9edef;
+            background:#202c33;
+            border:0;
+            border-radius:24px;
+            font-size:14px;
+        }
+        .qai-input::placeholder { color:#8696a0; }
+        .qai-input:focus {
+            background:#202c33;
+            border:0;
+            box-shadow:0 0 0 1px #3b4a52;
+        }
+        .qai-send-btn {
+            min-width:44px;
+            width:44px;
+            height:44px;
+            padding:0;
+            border:0;
+            border-radius:50%;
+            color:#062d25;
+            background:#25d366;
+            box-shadow:none;
+            font-size:0;
+            position:relative;
+        }
+        .qai-send-btn::after {
+            content:"➤";
+            font-size:20px;
+            line-height:1;
+        }
+        .qai-send-btn:hover { filter:brightness(1.08); transform:none; }
+        .qai-send-btn:disabled { opacity:.4; }
+        .qai-fab {
+            border:2px solid #25d366;
+            border-radius:50%;
+            box-shadow:0 4px 16px rgba(0,0,0,.4);
+        }
+        @media(max-width:600px) {
+            .qai-backdrop { padding:0; }
+            .qai-modal {
+                width:100%;
+                height:100dvh;
+                max-height:100dvh;
+                border:0;
+                border-radius:0;
+            }
+            .qai-head { padding:10px 12px; }
+            .qai-body { padding:14px 10px; }
+            .qai-msg { max-width:88%; padding:8px 10px; font-size:13px; }
+            .qai-foot { padding:8px 8px calc(8px + env(safe-area-inset-bottom)); gap:6px; }
+            .qai-icon-btn { width:38px; height:40px; }
+            .qai-input { height:42px; font-size:13px; }
+            .qai-send-btn { width:42px; min-width:42px; height:42px; }
+            .qai-send-btn::after { font-size:18px; }
+        }
+
+
+        /* iOS-inspired WhatsApp chat finish */
+        .qai-wrap {
+            --q-bg:#f4f5f7; --q-card:#ffffff; --q-border:rgba(60,60,67,.16);
+            --q-text:#17212b; --q-muted:#7b8790; --q-em-1:#075e54;
+            --q-em-2:#128c7e; --q-em-3:#25d366; --q-gold-1:#25d366;
+            font-family:-apple-system,BlinkMacSystemFont,"SF Pro Text","SF Pro Display",Arial,sans-serif;
+        }
+        .qai-backdrop {
+            background:rgba(18,25,30,.48); backdrop-filter:blur(18px);
+            -webkit-backdrop-filter:blur(18px); padding:18px;
+        }
+        .qai-modal {
+            width:min(780px,100%); height:min(850px,94dvh);
+            background:#f2f2f7; color:#17212b; border:1px solid rgba(255,255,255,.65);
+            border-radius:24px; box-shadow:0 28px 90px rgba(0,0,0,.28); overflow:hidden;
+        }
+        .qai-mesh,.qai-orb {display:none!important;}
+        .qai-head {
+            min-height:68px; padding:10px 16px;
+            background:rgba(250,250,252,.94); color:#17212b;
+            border:0; border-bottom:1px solid rgba(60,60,67,.14);
+            backdrop-filter:blur(24px); -webkit-backdrop-filter:blur(24px);
+        }
+        .qai-head-avatar {
+            width:42px;height:42px;border-radius:50%;overflow:hidden;
+            background:#e4f5ed;border:1px solid rgba(37,211,102,.22);box-shadow:none;
+        }
+        .qai-head-avatar img {width:100%;height:100%;object-fit:cover;border-radius:50%;}
+        .qai-title {color:#17212b;background:none;-webkit-text-fill-color:#17212b;font-size:16px;font-weight:700;letter-spacing:-.25px;}
+        .qai-sub {color:#7b8790;font-size:11.5px;margin-top:3px;}
+        .qai-status {color:#159653;background:#e8f8ee;border:1px solid #d3f0de;border-radius:20px;padding:5px 9px;font-size:10px;}
+        .qai-status::before {background:#25c76a;box-shadow:0 0 0 3px rgba(37,199,106,.13);}
+        .qai-status.busy {color:#a66b08;background:#fff5df;border-color:#f5e5bf;}
+        .qai-ghost {color:#168c58;background:#edf8f1;border:1px solid #d8efe1;border-radius:18px;padding:7px 11px;}
+        .qai-ghost:hover {background:#dff3e7;border-color:#c8e8d5;}
+        .qai-close {width:34px;height:34px;border-radius:50%;border:0;background:#ececf1;color:#59636b;font-size:21px;}
+        .qai-close:hover {background:#e1e2e8;border:0;transform:none;}
+        .qai-body {
+            background-color:#e9e6df;
+            background-image:radial-gradient(rgba(100,91,75,.055) .7px,transparent .7px),linear-gradient(135deg,#f0eee9,#e8e5de);
+            background-size:17px 17px,auto; padding:18px clamp(12px,4vw,34px);gap:9px;
+            scrollbar-color:#b8b5ae transparent;
+        }
+        .qai-msg {
+            max-width:min(82%,640px);padding:9px 12px;border:0;border-radius:17px;
+            color:#17212b;font-size:14px;line-height:1.68;backdrop-filter:none;-webkit-backdrop-filter:none;
+            box-shadow:0 1px 1.5px rgba(0,0,0,.10);
+        }
+        .qai-msg.user {align-self:flex-start;background:#d9fdd3;color:#17212b;border:0;border-radius:17px 17px 4px 17px;box-shadow:0 1px 1.5px rgba(0,0,0,.10);}
+        .qai-msg.bot {align-self:flex-end;background:#fff;color:#17212b;border:0;border-radius:17px 17px 17px 4px;box-shadow:0 1px 1.5px rgba(0,0,0,.10);}
+        .qai-msg a {color:#087eae;}
+        .qai-msg img {border:0;border-radius:12px;}
+        .qai-msg-foot {margin-top:5px;color:#829087;}
+        .qai-copy,.qai-speak {color:#60716a;background:rgba(0,0,0,.035);border:1px solid rgba(0,0,0,.06);border-radius:9px;}
+        .qai-typing span {background:#9aa5a0;}
+        .qai-quick,.qai-chips {background:#f2f2f7;}
+        .qai-qbtn {color:#168c58;background:#fff;border:1px solid #e1e5e2;border-radius:18px;padding:7px 12px;box-shadow:0 1px 2px rgba(0,0,0,.04);}
+        .qai-qbtn:hover {color:#087a4a;background:#f4fbf6;border-color:#cfe9d8;transform:none;}
+        .qai-chip {color:#168c58;background:#e8f7ed;border:1px solid #d2efdc;border-radius:18px;}
+        .qai-foot {
+            padding:10px 12px calc(10px + env(safe-area-inset-bottom));gap:8px;
+            background:rgba(250,250,252,.97);border:0;border-top:1px solid rgba(60,60,67,.12);
+            backdrop-filter:blur(22px);-webkit-backdrop-filter:blur(22px);
+        }
+        .qai-icon-btn {width:40px;height:40px;color:#168c58;background:#edf8f1;border:0;border-radius:50%;}
+        .qai-icon-btn:hover {color:#087a4a;background:#dff3e7;border:0;transform:none;}
+        .qai-icon-btn.rec {background:#e5484d;color:#fff;}
+        .qai-input {height:43px;min-width:0;padding:0 16px;color:#17212b;background:#fff;border:1px solid #d9dde0;border-radius:23px;font-size:14px;box-shadow:0 1px 2px rgba(0,0,0,.035);}
+        .qai-input::placeholder {color:#9aa2a9;}
+        .qai-input:focus {background:#fff;border:1px solid #25b96a;box-shadow:0 0 0 3px rgba(37,185,106,.10);}
+        .qai-send-btn {width:43px;min-width:43px;height:43px;padding:0;border:0;border-radius:50%;color:#fff;background:#25b96a;box-shadow:0 2px 5px rgba(20,150,80,.2);font-size:0;position:relative;}
+        .qai-send-btn::after {content:"➤";font-size:19px;line-height:1;}
+        .qai-send-btn:hover {filter:brightness(1.05);transform:scale(1.03);}
+        .qai-send-btn:disabled {opacity:.42;box-shadow:none;}
+        .qai-fab {border:2px solid rgba(255,255,255,.9);border-radius:19px;box-shadow:0 6px 22px rgba(0,0,0,.22);}
+        @media(max-width:600px) {
+            .qai-backdrop{padding:0;}
+            .qai-modal{width:100%;height:100dvh;max-height:100dvh;border:0;border-radius:0;}
+            .qai-head{min-height:62px;padding:9px 12px;}
+            .qai-body{padding:14px 10px;}
+            .qai-msg{max-width:88%;font-size:13.5px;padding:8px 11px;}
+            .qai-foot{padding:8px 9px calc(8px + env(safe-area-inset-bottom));gap:6px;}
+            .qai-icon-btn{width:38px;height:39px;}
+            .qai-input{height:41px;font-size:13px;}
+            .qai-send-btn{width:41px;min-width:41px;height:41px;}
+        }
+        @media(prefers-color-scheme:dark) {
+            .qai-modal{background:#111b21;color:#e9edef;}
+            .qai-head,.qai-foot,.qai-quick,.qai-chips{background:rgba(25,35,42,.97);}
+            .qai-head{border-bottom:1px solid #293840;}
+            .qai-title{color:#f1f4f5;-webkit-text-fill-color:#f1f4f5;}
+            .qai-sub{color:#a5b1b8;}
+            .qai-body{background-color:#0f1a20;background-image:radial-gradient(rgba(255,255,255,.035) .7px,transparent .7px),linear-gradient(135deg,#142129,#101b21);}
+            .qai-msg.user{background:#075e54;color:#f1f4f5;}
+            .qai-msg.bot{background:#202c33;color:#e9edef;}
+            .qai-foot{border-top:1px solid #293840;}
+            .qai-input{background:#202c33;color:#e9edef;border-color:#34444d;}
+            .qai-input:focus{background:#202c33;border-color:#25b96a;}
+            .qai-icon-btn,.qai-qbtn{background:#202c33;color:#b9e8cc;border-color:#34444d;}
+            .qai-ghost{background:#20372e;color:#9ce5b8;border-color:#315744;}
+            .qai-close{background:#303b42;color:#dce3e7;}
+            .qai-chip{background:#20372e;color:#9ce5b8;border-color:#315744;}
+        }
+
+    
+/* ==========================================================
+   QURAN AI — iPhone Liquid Glass UI
+   تصميم زجاجي مستوحى من iOS مع الحفاظ على وظائف المساعد
+   ========================================================== */
+.qai-wrap {
+    --ios-accent: #20bd75;
+    font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display",
+                 "SF Pro Text", "Segoe UI", Tahoma, sans-serif;
+    -webkit-font-smoothing: antialiased;
+}
+.qai-backdrop {
+    background: rgba(7, 18, 20, .34) !important;
+    -webkit-backdrop-filter: blur(26px) saturate(160%) !important;
+    backdrop-filter: blur(26px) saturate(160%) !important;
+    padding: clamp(10px, 2.5vw, 24px) !important;
+}
+.qai-modal {
+    isolation: isolate;
+    background: rgba(245, 250, 248, .70) !important;
+    border: 1px solid rgba(255, 255, 255, .78) !important;
+    border-radius: 30px !important;
+    overflow: hidden;
+    box-shadow: 0 28px 90px rgba(0, 20, 15, .28),
+                inset 0 1px 0 rgba(255, 255, 255, .85) !important;
+    -webkit-backdrop-filter: blur(36px) saturate(180%) !important;
+    backdrop-filter: blur(36px) saturate(180%) !important;
+}
+.qai-head, .qai-foot, .qai-quick, .qai-chips {
+    background: rgba(255, 255, 255, .44) !important;
+    border-color: rgba(255, 255, 255, .60) !important;
+    -webkit-backdrop-filter: blur(28px) saturate(180%) !important;
+    backdrop-filter: blur(28px) saturate(180%) !important;
+}
+.qai-head-avatar {
+    border: 1px solid rgba(255, 255, 255, .85) !important;
+    box-shadow: 0 5px 18px rgba(20, 70, 50, .14) !important;
+}
+.qai-title { color: #18372a !important; -webkit-text-fill-color: #18372a !important; }
+.qai-sub { color: #687c72 !important; }
+.qai-status {
+    color: #13834c !important;
+    background: rgba(218, 249, 230, .70) !important;
+    border: 1px solid rgba(80, 190, 120, .22) !important;
+}
+.qai-ghost, .qai-close, .qai-icon-btn, .qai-qbtn {
+    color: #16764b !important;
+    background: rgba(255, 255, 255, .52) !important;
+    border: 1px solid rgba(255, 255, 255, .76) !important;
+    box-shadow: 0 3px 12px rgba(20, 50, 35, .06) !important;
+}
+.qai-body {
+    background:
+      radial-gradient(ellipse at 12% 12%, rgba(255,255,255,.64), transparent 42%),
+      radial-gradient(ellipse at 90% 82%, rgba(105,220,164,.22), transparent 44%),
+      linear-gradient(145deg, rgba(222,239,230,.52), rgba(232,241,246,.50)) !important;
+    -webkit-backdrop-filter: blur(18px) saturate(145%) !important;
+    backdrop-filter: blur(18px) saturate(145%) !important;
+}
+.qai-msg {
+    border: 1px solid rgba(255,255,255,.70) !important;
+    box-shadow: 0 5px 18px rgba(24,45,37,.075),
+                inset 0 1px 0 rgba(255,255,255,.58) !important;
+    -webkit-backdrop-filter: blur(20px) saturate(165%) !important;
+    backdrop-filter: blur(20px) saturate(165%) !important;
+}
+.qai-msg.user {
+    color: #123d2b !important;
+    background: rgba(177,244,203,.78) !important;
+    border-radius: 19px 19px 5px 19px !important;
+}
+.qai-msg.bot {
+    color: #1d2d27 !important;
+    background: rgba(255,255,255,.72) !important;
+    border-radius: 19px 19px 19px 5px !important;
+}
+.qai-msg a { color: #087d67 !important; }
+.qai-copy, .qai-speak {
+    color: #287653 !important;
+    background: rgba(255,255,255,.48) !important;
+    border: 1px solid rgba(255,255,255,.68) !important;
+}
+.qai-chip {
+    color: #16784b !important;
+    background: rgba(222,250,232,.68) !important;
+    border: 1px solid rgba(255,255,255,.80) !important;
+}
+.qai-input {
+    color: #172a24 !important;
+    background: rgba(255,255,255,.70) !important;
+    border: 1px solid rgba(255,255,255,.92) !important;
+    border-radius: 24px !important;
+    box-shadow: inset 0 1px 3px rgba(20,40,30,.05) !important;
+    -webkit-backdrop-filter: blur(18px) !important;
+    backdrop-filter: blur(18px) !important;
+}
+.qai-input::placeholder { color: #82918a !important; }
+.qai-input:focus {
+    border-color: rgba(35,180,105,.60) !important;
+    box-shadow: 0 0 0 3px rgba(35,180,105,.14) !important;
+}
+.qai-send-btn {
+    color: #fff !important;
+    background: linear-gradient(145deg,#39dc8a,#12a75d) !important;
+    border: 1px solid rgba(255,255,255,.58) !important;
+    border-radius: 50% !important;
+    box-shadow: 0 7px 19px rgba(22,169,91,.28) !important;
+}
+.qai-fab {
+    background: rgba(255,255,255,.72) !important;
+    border: 1px solid rgba(255,255,255,.92) !important;
+    -webkit-backdrop-filter: blur(20px) saturate(180%) !important;
+    backdrop-filter: blur(20px) saturate(180%) !important;
+    box-shadow: 0 10px 30px rgba(10,40,28,.20),
+                inset 0 1px 0 #fff !important;
+}
+@media (max-width: 600px) {
+    .qai-backdrop { padding: 0 !important; }
+    .qai-modal {
+        width: 100%;
+        height: 100dvh;
+        max-height: 100dvh;
+        border: 0 !important;
+        border-radius: 0 !important;
+    }
+    .qai-head { padding-top: max(11px, env(safe-area-inset-top)) !important; }
+    .qai-body { padding: 15px 12px 12px !important; }
+    .qai-msg { max-width: 89%; padding: 10px 12px !important; }
+    .qai-foot { padding-bottom: calc(10px + env(safe-area-inset-bottom)) !important; }
+}
+@media (prefers-color-scheme: dark) {
+    .qai-backdrop { background: rgba(0,7,11,.48) !important; }
+    .qai-modal {
+        background: rgba(17,29,35,.74) !important;
+        border-color: rgba(255,255,255,.18) !important;
+        box-shadow: 0 28px 90px rgba(0,0,0,.48),
+                    inset 0 1px 0 rgba(255,255,255,.15) !important;
+    }
+    .qai-head, .qai-foot, .qai-quick, .qai-chips {
+        background: rgba(24,39,46,.54) !important;
+        border-color: rgba(255,255,255,.14) !important;
+    }
+    .qai-title { color: #f2f8f4 !important; -webkit-text-fill-color: #f2f8f4 !important; }
+    .qai-sub { color: #a8b9b2 !important; }
+    .qai-status {
+        color: #8ee4ae !important;
+        background: rgba(28,111,68,.30) !important;
+    }
+    .qai-ghost, .qai-close, .qai-icon-btn, .qai-qbtn {
+        color: #d5f4e2 !important;
+        background: rgba(255,255,255,.11) !important;
+        border-color: rgba(255,255,255,.17) !important;
+    }
+    .qai-body {
+        background:
+          radial-gradient(ellipse at 12% 12%, rgba(255,255,255,.09), transparent 42%),
+          radial-gradient(ellipse at 90% 82%, rgba(24,180,112,.14), transparent 42%),
+          linear-gradient(145deg, rgba(15,31,36,.60), rgba(12,23,31,.60)) !important;
+    }
+    .qai-msg.user {
+        color: #eafff1 !important;
+        background: rgba(14,112,75,.74) !important;
+        border-color: rgba(255,255,255,.16) !important;
+    }
+    .qai-msg.bot {
+        color: #eef3f5 !important;
+        background: rgba(47,61,69,.76) !important;
+        border-color: rgba(255,255,255,.16) !important;
+    }
+    .qai-msg a { color: #80d9c1 !important; }
+    .qai-copy, .qai-speak {
+        color: #b5e9d0 !important;
+        background: rgba(255,255,255,.09) !important;
+        border-color: rgba(255,255,255,.15) !important;
+    }
+    .qai-chip {
+        color: #b7f2d0 !important;
+        background: rgba(20,126,79,.26) !important;
+        border-color: rgba(255,255,255,.15) !important;
+    }
+    .qai-input {
+        color: #f2f7f4 !important;
+        background: rgba(255,255,255,.12) !important;
+        border-color: rgba(255,255,255,.20) !important;
+    }
+    .qai-input::placeholder { color: #9aaba4 !important; }
+    .qai-fab {
+        background: rgba(25,45,39,.70) !important;
+        border-color: rgba(255,255,255,.32) !important;
+    }
+}
+
+/* Colorful iPhone-inspired glass finish */
+.qai-wrap {
+  --ios-violet: #8b5cf6;
+  --ios-blue: #38a8ff;
+  --ios-pink: #ff6fb5;
+  --ios-mint: #35d6a0;
+}
+.qai-modal {
+  background: linear-gradient(145deg, rgba(255,255,255,.82), rgba(237,242,255,.72)) !important;
+  box-shadow: 0 30px 90px rgba(45,35,105,.28),
+              0 0 0 1px rgba(255,255,255,.5) inset !important;
+}
+.qai-head {
+  background:
+    radial-gradient(circle at 8% 0%, rgba(255,120,190,.28), transparent 42%),
+    radial-gradient(circle at 95% 0%, rgba(85,160,255,.28), transparent 45%),
+    rgba(255,255,255,.48) !important;
+}
+.qai-head-avatar {
+  background: linear-gradient(135deg,#9b6bff,#42b9ff 55%,#55dfb0) !important;
+  color: #fff !important;
+  box-shadow: 0 7px 20px rgba(111,92,220,.30) !important;
+}
+.qai-title {
+  background: linear-gradient(90deg,#7047d8,#168bd8 55%,#16a981);
+  -webkit-background-clip: text !important;
+  background-clip: text !important;
+  -webkit-text-fill-color: transparent !important;
+}
+.qai-status {
+  color: #087e69 !important;
+  background: linear-gradient(120deg,rgba(91,232,183,.25),rgba(105,190,255,.22)) !important;
+  border-color: rgba(67,190,174,.28) !important;
+}
+.qai-body {
+  background:
+    radial-gradient(ellipse at 8% 8%, rgba(255,135,196,.24), transparent 38%),
+    radial-gradient(ellipse at 92% 15%, rgba(91,169,255,.25), transparent 40%),
+    radial-gradient(ellipse at 72% 95%, rgba(77,222,178,.22), transparent 43%),
+    linear-gradient(145deg,rgba(246,239,255,.72),rgba(231,246,255,.72)) !important;
+}
+.qai-msg.user {
+  color: #fff !important;
+  background: linear-gradient(135deg,#8e67f5,#5799f7 58%,#53c9d9) !important;
+  border-color: rgba(255,255,255,.62) !important;
+  box-shadow: 0 7px 20px rgba(100,105,220,.20) !important;
+}
+.qai-msg.bot {
+  color: #26334a !important;
+  background: linear-gradient(135deg,rgba(255,255,255,.88),rgba(244,239,255,.78)) !important;
+  border-color: rgba(255,255,255,.86) !important;
+}
+.qai-qbtn:nth-child(4n+1) { color:#7650d8 !important; background:rgba(156,125,255,.15) !important; }
+.qai-qbtn:nth-child(4n+2) { color:#087fbd !important; background:rgba(76,177,255,.15) !important; }
+.qai-qbtn:nth-child(4n+3) { color:#c34c91 !important; background:rgba(255,117,183,.15) !important; }
+.qai-qbtn:nth-child(4n) { color:#07876d !important; background:rgba(66,211,165,.16) !important; }
+.qai-icon-btn {
+  color:#6e58c9 !important;
+  background:linear-gradient(145deg,rgba(255,255,255,.82),rgba(231,237,255,.70)) !important;
+}
+.qai-send-btn {
+  background:linear-gradient(135deg,#9b65f5,#528df8 55%,#35c9c1) !important;
+  box-shadow:0 8px 22px rgba(107,104,225,.34) !important;
+}
+.qai-input:focus {
+  border-color:rgba(127,105,239,.62) !important;
+  box-shadow:0 0 0 4px rgba(127,105,239,.15) !important;
+}
+.qai-fab {
+  background:linear-gradient(140deg,rgba(255,255,255,.92),rgba(228,230,255,.78)) !important;
+  border-color:rgba(255,255,255,.96) !important;
+}
+@media (prefers-color-scheme: dark) {
+  .qai-modal {
+    background:linear-gradient(145deg,rgba(31,35,62,.88),rgba(20,42,59,.86)) !important;
+  }
+  .qai-head {
+    background:
+      radial-gradient(circle at 8% 0%,rgba(184,104,255,.22),transparent 42%),
+      radial-gradient(circle at 95% 0%,rgba(62,163,255,.22),transparent 45%),
+      rgba(25,31,52,.58) !important;
+  }
+  .qai-body {
+    background:
+      radial-gradient(ellipse at 8% 8%,rgba(189,100,255,.17),transparent 38%),
+      radial-gradient(ellipse at 92% 15%,rgba(69,155,255,.18),transparent 40%),
+      radial-gradient(ellipse at 72% 95%,rgba(55,211,174,.14),transparent 43%),
+      linear-gradient(145deg,rgba(18,24,43,.78),rgba(13,34,48,.82)) !important;
+  }
+  .qai-msg.user {
+    color:#fff !important;
+    background:linear-gradient(135deg,#7751d7,#397fd4 58%,#219b9d) !important;
+  }
+  .qai-msg.bot {
+    color:#f1f0ff !important;
+    background:linear-gradient(135deg,rgba(56,48,82,.84),rgba(34,57,75,.86)) !important;
+  }
+  .qai-qbtn:nth-child(4n+1) { color:#d4c3ff !important; background:rgba(156,125,255,.17) !important; }
+  .qai-qbtn:nth-child(4n+2) { color:#a8dcff !important; background:rgba(76,177,255,.17) !important; }
+  .qai-qbtn:nth-child(4n+3) { color:#ffc0df !important; background:rgba(255,117,183,.17) !important; }
+  .qai-qbtn:nth-child(4n) { color:#a9f4d9 !important; background:rgba(66,211,165,.17) !important; }
+  .qai-icon-btn { color:#d2c5ff !important; background:rgba(255,255,255,.10) !important; }
+  .qai-send-btn { background:linear-gradient(135deg,#9364e8,#4389e8 55%,#2ab9b0) !important; }
+  .qai-fab { background:linear-gradient(140deg,rgba(51,46,83,.88),rgba(30,58,78,.86)) !important; }
+}
+/* End colorful iPhone glass finish */
+
+/* End iPhone Liquid Glass UI */
+
+</style>
 </head>
 
 <body>
@@ -890,7 +1708,7 @@
                         </div>
                         <div>
                             <h2 class="qai-title" id="aiModalTitle">مساعد المصحف الذكي</h2>
-                            <div class="qai-sub">اسأل بالكتابة • صورة • ريكورد صوتي</div>
+                            <div class="qai-sub">مساعد المصحف الذكي</div>
                         </div>
                     </div>
                     <div class="qai-head-right">
@@ -920,12 +1738,16 @@
                 <!-- شريط الإدخال -->
                 <div class="qai-foot">
                     <input type="file" id="imageInput" accept="image/*" hidden />
+                    <input type="file" id="audioInput" accept="audio/*" hidden />
                     <button type="button" class="qai-icon-btn" id="imgBtn" title="إرفاق صورة" aria-label="إرفاق صورة">
                         <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
                             <rect x="3" y="3" width="18" height="18" rx="3" ry="3"/>
                             <circle cx="8.5" cy="8.5" r="1.5"/>
                             <polyline points="21 15 16 10 5 21"/>
                         </svg>
+                    </button>
+                    <button type="button" class="qai-icon-btn" id="audioFileBtn" title="إرفاق ملف صوتي" aria-label="إرفاق ملف صوتي">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/></svg>
                     </button>
                     <button type="button" class="qai-icon-btn" id="micBtn" title="تسجيل صوت" aria-label="تسجيل صوت">
                         <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
@@ -935,7 +1757,7 @@
                             <line x1="8" y1="23" x2="16" y2="23"/>
                         </svg>
                     </button>
-                    <input type="text" class="qai-input" id="promptInput" placeholder="اسأل المساعد الذكي..." />
+                    <input type="text" class="qai-input" id="promptInput" placeholder="اكتب رسالة..." />
                     <button type="button" class="qai-send-btn" id="sendBtn">إرسال</button>
                 </div>
             </div>
@@ -953,6 +1775,8 @@
         const sendBtn = document.getElementById("sendBtn");
         const imgBtn = document.getElementById("imgBtn");
         const imageInput = document.getElementById("imageInput");
+        const audioInput = document.getElementById("audioInput");
+        const audioFileBtn = document.getElementById("audioFileBtn");
         const micBtn = document.getElementById("micBtn");
         const clearBtn = document.getElementById("clearBtn");
         const attachmentsBar = document.getElementById("attachmentsBar");
@@ -965,6 +1789,8 @@
         let audioChunks = [];
         let isRecording = false;
         let typingEl = null;
+        let isSending = false;
+        let activeRequest = null;
 
         function openModal() {
             aiModalBackdrop.classList.add("open");
@@ -1014,6 +1840,18 @@
             }
         }
 
+        function speakArabic(text, button) {
+            if (!("speechSynthesis" in window)) { setStatus("القراءة الصوتية غير مدعومة"); return; }
+            window.speechSynthesis.cancel();
+            const utterance = new SpeechSynthesisUtterance(text);
+            utterance.lang = "ar-EG";
+            utterance.rate = 0.95;
+            utterance.onstart = () => { if (button) button.textContent = "إيقاف القراءة"; };
+            utterance.onend = utterance.onerror = () => { if (button) button.textContent = "استمع للرد"; };
+            if (button && window.speechSynthesis.speaking) { window.speechSynthesis.cancel(); button.textContent = "استمع للرد"; return; }
+            window.speechSynthesis.speak(utterance);
+        }
+
         function appendMessage(role, text, media = {}) {
             const div = document.createElement("div");
             div.className = `qai-msg ${role}`;
@@ -1052,6 +1890,12 @@
                     }
                 };
                 foot.appendChild(copyBtn);
+                const speakBtn = document.createElement("button");
+                speakBtn.type = "button";
+                speakBtn.className = "qai-speak";
+                speakBtn.textContent = "استمع للرد";
+                speakBtn.addEventListener("click", () => speakArabic(text, speakBtn));
+                foot.appendChild(speakBtn);
                 div.appendChild(foot);
             }
             chatBox.appendChild(div);
@@ -1101,6 +1945,14 @@
         });
 
         imgBtn.addEventListener("click", () => imageInput.click());
+        audioFileBtn.addEventListener("click", () => audioInput.click());
+        audioInput.addEventListener("change", (e) => {
+            const file = e.target.files?.[0]; if (!file) return;
+            if (file.size > 12 * 1024 * 1024) { appendMessage("bot", "حجم الملف الصوتي كبير. اختر ملفاً أقل من 12 ميجابايت."); audioInput.value = ""; return; }
+            const reader = new FileReader();
+            reader.onload = () => { recordedAudio = { base64: String(reader.result).split(",")[1], mimeType: file.type || "audio/webm", blobUrl: URL.createObjectURL(file), name: file.name }; renderAttachments(); };
+            reader.readAsDataURL(file); audioInput.value = "";
+        });
 
         imageInput.addEventListener("change", (e) => {
             const file = e.target.files?.[0];
@@ -1148,7 +2000,8 @@
                     mediaRecorder.start();
                     isRecording = true;
                     micBtn.classList.add("rec");
-                    setStatus("جاري التسجيل...", true);
+                    micBtn.title = "اضغط لإيقاف التسجيل";
+                    setStatus("جاري التسجيل • اضغط لإيقافه", true);
                 } catch (err) {
                     appendMessage("bot", "تعذر الوصول للميكروفون. تأكد من إغلاق أي فقاعات عائمة ومنح صلاحية الميكروفون للتطبيق.");
                 }
@@ -1156,61 +2009,55 @@
                 mediaRecorder.stop();
                 isRecording = false;
                 micBtn.classList.remove("rec");
-                setStatus("جاهز", false);
+                micBtn.title = "تسجيل صوت";
+                setStatus("جارٍ تجهيز التسجيل...", true);
             }
         });
 
         async function sendMessage() {
-            if (sendBtn.disabled) return;
+            if (isSending) return;
             const text = promptInput.value.trim();
             if (!text && !attachedImage && !recordedAudio) return;
 
-            appendMessage("user", text, {
+            appendMessage("user", text || (attachedImage ? "أرسل صورة" : "أرسل رسالة صوتية"), {
                 imageUrl: attachedImage?.dataUrl,
                 audioUrl: recordedAudio?.blobUrl
             });
-
             const payload = {
                 prompt: text,
                 image: attachedImage ? { base64: attachedImage.base64, mimeType: attachedImage.mimeType } : null,
                 audio: recordedAudio ? { base64: recordedAudio.base64, mimeType: recordedAudio.mimeType } : null
             };
-
             promptInput.value = "";
-            attachedImage = null;
-            if (recordedAudio?.blobUrl) URL.revokeObjectURL(recordedAudio.blobUrl);
-            recordedAudio = null;
-            renderAttachments();
-            sendBtn.disabled = true;
-            setStatus("جاري التفكير...", true);
-            showTyping();
-
+            attachedImage = null; recordedAudio = null; renderAttachments();
+            isSending = true; sendBtn.disabled = true; setStatus("جاري التفكير...", true); showTyping();
+            activeRequest = new AbortController();
+            const timeoutId = setTimeout(() => activeRequest?.abort(), 90000);
             try {
                 const res = await fetch(WORKER_URL, {
-                    method: "POST",
-                    headers: { "Content-Type": "application/json" },
-                    body: JSON.stringify(payload)
+                    method: "POST", headers: { "Content-Type": "application/json" },
+                    body: JSON.stringify(payload), signal: activeRequest.signal
                 });
+                const raw = await res.text();
                 let data = {};
-                try { data = await res.json(); } catch (_) { data = {}; }
-                hideTyping();
-                if (!res.ok) {
-                    throw new Error(data.error || `تعذر الاتصال بالخدمة (HTTP ${res.status})`);
-                }
-                appendMessage("bot", data.reply || "لم يصل رد نصي.");
+                try { data = raw ? JSON.parse(raw) : {}; } catch (_) { throw new Error("وصل رد غير مفهوم من الخادم. حاول مرة أخرى."); }
+                if (!res.ok) throw new Error(data.error || `تعذر إكمال الطلب (HTTP ${res.status})`);
+                appendMessage("bot", data.reply || data.response || "لم يصل رد نصي من الخدمة.");
                 setStatus("جاهز", false);
             } catch (err) {
                 hideTyping();
-                appendMessage("bot", "خطأ: " + err.message);
-                setStatus("خطأ", false);
+                const message = err.name === "AbortError" ? "استغرق الطلب وقتاً طويلاً. تحقق من الاتصال وحاول مرة أخرى." : (err.message || "تعذر الاتصال بالخدمة.");
+                appendMessage("bot", "تعذر الحصول على الرد: " + message);
+                setStatus("تعذر الاتصال", false);
             } finally {
-                sendBtn.disabled = false;
+                clearTimeout(timeoutId); activeRequest = null; isSending = false; sendBtn.disabled = false;
+                hideTyping();
             }
         }
 
         sendBtn.addEventListener("click", sendMessage);
         promptInput.addEventListener("keydown", (e) => {
-            if (e.key === "Enter") sendMessage();
+            if (e.key === "Enter" && !e.shiftKey) { e.preventDefault(); sendMessage(); }
         });
     </script>
 
