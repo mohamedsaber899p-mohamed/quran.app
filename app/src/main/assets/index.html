@@ -1498,48 +1498,177 @@
 /* End iPhone Liquid Glass UI */
 
 
-        /* ضبط حجم الزر العائم وربطه بـ icon/ai-assistant.png بدون شارة زائدة */
-        .qai-fab,
-        .qai-wrap .qai-fab {
+        /* مطابقة الصورة الثانية الشفافة الخضراء بنمط iOS */
+        .qai-wrap .qai-fab,
+        button#openAiBtn.qai-fab {
             position: fixed !important;
             left: max(14px, env(safe-area-inset-left)) !important;
             bottom: max(16px, env(safe-area-inset-bottom)) !important;
-            width: 44px !important;
-            height: 44px !important;
-            min-width: 44px !important;
-            padding: 2px !important;
-            border-radius: 13px !important;
-            border: 1.5px solid rgba(245, 224, 169, 0.92) !important;
-            background: linear-gradient(145deg, #e8d39a, #0a7258 50%, #063c30) !important;
-            box-shadow: 0 6px 18px rgba(0, 0, 0, 0.35) !important;
+            width: 50px !important;
+            height: 50px !important;
+            min-width: 50px !important;
+            padding: 3px !important;
+            border-radius: 16px !important;
+            background: rgba(212, 232, 222, 0.42) !important;
+            border: 1.5px solid rgba(255, 255, 255, 0.85) !important;
+            box-shadow: 0 8px 24px rgba(10, 35, 25, 0.25), inset 0 1px 0 rgba(255, 255, 255, 0.8) !important;
+            -webkit-backdrop-filter: blur(16px) saturate(160%) !important;
+            backdrop-filter: blur(16px) saturate(160%) !important;
             overflow: hidden !important;
             z-index: 9985 !important;
         }
-        .qai-fab::after,
-        .qai-wrap .qai-fab::after {
+        .qai-wrap .qai-fab::before,
+        .qai-wrap .qai-fab::after,
+        button#openAiBtn.qai-fab::before,
+        button#openAiBtn.qai-fab::after {
             content: none !important;
             display: none !important;
         }
-        .qai-fab img {
+        .qai-wrap .qai-fab img,
+        button#openAiBtn.qai-fab img {
             width: 100% !important;
             height: 100% !important;
             object-fit: cover !important;
-            border-radius: 10px !important;
+            border-radius: 13px !important;
             display: block !important;
         }
-        @media (max-width: 600px) {
-            .qai-fab,
-            .qai-wrap .qai-fab {
-                width: 40px !important;
-                height: 40px !important;
-                min-width: 40px !important;
-                left: 12px !important;
-                bottom: max(14px, env(safe-area-inset-bottom)) !important;
-                border-radius: 12px !important;
-            }
-            .qai-fab img {
-                border-radius: 9px !important;
-            }
+
+        .qai-wrap .qai-backdrop {
+            background: rgba(15, 28, 22, 0.24) !important;
+            -webkit-backdrop-filter: blur(12px) saturate(130%) !important;
+            backdrop-filter: blur(12px) saturate(130%) !important;
+        }
+
+        .qai-wrap .qai-modal {
+            width: min(760px, 94vw) !important;
+            height: min(620px, 82dvh) !important;
+            border-radius: 26px !important;
+            background: rgba(188, 214, 200, 0.36) !important;
+            border: 1px solid rgba(255, 255, 255, 0.55) !important;
+            box-shadow: 0 24px 70px rgba(0, 0, 0, 0.28), inset 0 1px 0 rgba(255, 255, 255, 0.65) !important;
+            -webkit-backdrop-filter: blur(26px) saturate(165%) !important;
+            backdrop-filter: blur(26px) saturate(165%) !important;
+        }
+
+        .qai-wrap .qai-head {
+            background: rgba(255, 255, 255, 0.14) !important;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.24) !important;
+        }
+        .qai-wrap .qai-head-avatar {
+            width: 44px !important;
+            height: 44px !important;
+            border-radius: 50% !important;
+            padding: 2px !important;
+            background: rgba(255, 255, 255, 0.28) !important;
+            border: 1px solid rgba(255, 255, 255, 0.7) !important;
+        }
+        .qai-wrap .qai-head-avatar img {
+            border-radius: 50% !important;
+        }
+        .qai-wrap .qai-title {
+            color: #ffffff !important;
+            -webkit-text-fill-color: #ffffff !important;
+            font-size: 16px !important;
+            font-weight: 700 !important;
+            text-shadow: 0 1px 3px rgba(0, 0, 0, 0.28) !important;
+        }
+        .qai-wrap .qai-sub {
+            color: rgba(255, 255, 255, 0.88) !important;
+            font-size: 11.5px !important;
+            text-shadow: 0 1px 2px rgba(0, 0, 0, 0.25) !important;
+        }
+        .qai-wrap .qai-status {
+            color: #d9ffe9 !important;
+            background: rgba(16, 120, 82, 0.45) !important;
+            border: 1px solid rgba(255, 255, 255, 0.35) !important;
+            border-radius: 999px !important;
+        }
+        .qai-wrap .qai-ghost,
+        .qai-wrap .qai-close {
+            color: #ffffff !important;
+            background: rgba(255, 255, 255, 0.22) !important;
+            border: 1px solid rgba(255, 255, 255, 0.38) !important;
+            border-radius: 999px !important;
+        }
+
+        .qai-wrap .qai-body {
+            background: transparent !important;
+            padding: 16px !important;
+            gap: 10px !important;
+        }
+        .qai-wrap .qai-msg.bot,
+        .qai-wrap .qai-msg.user {
+            background: rgba(22, 82, 58, 0.48) !important;
+            color: #f7fff9 !important;
+            border: 1px solid rgba(255, 255, 255, 0.28) !important;
+            border-radius: 16px !important;
+            -webkit-backdrop-filter: blur(14px) !important;
+            backdrop-filter: blur(14px) !important;
+        }
+        .qai-wrap .qai-msg.user {
+            align-self: flex-start !important;
+            background: rgba(16, 110, 74, 0.56) !important;
+        }
+        .qai-wrap .qai-msg.bot {
+            align-self: flex-end !important;
+        }
+
+        .qai-wrap .qai-quick,
+        .qai-wrap .qai-chips {
+            background: transparent !important;
+            padding: 0 16px 10px !important;
+        }
+        .qai-wrap .qai-qbtn {
+            color: #ffffff !important;
+            background: rgba(24, 86, 61, 0.45) !important;
+            border: 1px solid rgba(255, 255, 255, 0.32) !important;
+            border-radius: 999px !important;
+        }
+
+        .qai-wrap .qai-copy,
+        .qai-wrap .qai-speak {
+            color: #ffffff !important;
+            background: rgba(255, 255, 255, 0.16) !important;
+            border: 1px solid rgba(255, 255, 255, 0.32) !important;
+            border-radius: 999px !important;
+        }
+
+        .qai-wrap .qai-foot {
+            background: rgba(255, 255, 255, 0.12) !important;
+            border-top: 1px solid rgba(255, 255, 255, 0.24) !important;
+            padding: 10px 14px calc(10px + env(safe-area-inset-bottom)) !important;
+        }
+        .qai-wrap .qai-input {
+            background: rgba(255, 255, 255, 0.32) !important;
+            color: #ffffff !important;
+            border: 1px solid rgba(255, 255, 255, 0.48) !important;
+            border-radius: 999px !important;
+        }
+        .qai-wrap .qai-input::placeholder {
+            color: rgba(255, 255, 255, 0.85) !important;
+        }
+        .qai-wrap .qai-icon-btn {
+            background: transparent !important;
+            color: #ffffff !important;
+            border: 0 !important;
+            box-shadow: none !important;
+        }
+        .qai-wrap .qai-send-btn {
+            background: linear-gradient(145deg, #22c55e, #0f9d58) !important;
+            color: #ffffff !important;
+            border: 1px solid rgba(255, 255, 255, 0.55) !important;
+            border-radius: 50% !important;
+            width: 44px !important;
+            min-width: 44px !important;
+            height: 44px !important;
+            padding: 0 !important;
+            font-size: 0 !important;
+            position: relative !important;
+        }
+        .qai-wrap .qai-send-btn::after {
+            content: "➤" !important;
+            font-size: 18px !important;
+            line-height: 1 !important;
         }
 
 </style>
@@ -1753,11 +1882,11 @@
                         </div>
                         <div>
                             <h2 class="qai-title" id="aiModalTitle">مساعد المصحف الذكي</h2>
-                            <div class="qai-sub">مساعد المصحف الذكي</div>
+                            <div class="qai-sub">اسأل بالكتابة • صورة • ريكورد صوتي</div>
                         </div>
                     </div>
                     <div class="qai-head-right">
-                        <span class="qai-status" id="statusText">جاهز</span>
+                        <span class="qai-status" id="statusText">متصل</span>
                         <button type="button" class="qai-ghost" id="clearBtn">جديد</button>
                         <button type="button" class="qai-close" id="closeAiBtn" aria-label="إغلاق النافذة">×</button>
                     </div>
@@ -1802,7 +1931,7 @@
                             <line x1="8" y1="23" x2="16" y2="23"/>
                         </svg>
                     </button>
-                    <input type="text" class="qai-input" id="promptInput" placeholder="اكتب رسالة..." />
+                    <input type="text" class="qai-input" id="promptInput" placeholder="اسأل المساعد الذكي..." />
                     <button type="button" class="qai-send-btn" id="sendBtn">إرسال</button>
                 </div>
             </div>
@@ -1986,7 +2115,7 @@
             renderAttachments();
             chatBox.innerHTML = `<div class="qai-msg bot">مرحباً بك في مساعد المصحف الذكي ✨
 اسأل عن القرآن والتفسير والأذكار، أو أرفق صورة أو رسالة صوتية للبدء.</div>`;
-            setStatus("جاهز", false);
+            setStatus("متصل", false);
         });
 
         imgBtn.addEventListener("click", () => imageInput.click());
@@ -2088,7 +2217,7 @@
                 try { data = raw ? JSON.parse(raw) : {}; } catch (_) { throw new Error("وصل رد غير مفهوم من الخادم. حاول مرة أخرى."); }
                 if (!res.ok) throw new Error(data.error || `تعذر إكمال الطلب (HTTP ${res.status})`);
                 appendMessage("bot", data.reply || data.response || "لم يصل رد نصي من الخدمة.");
-                setStatus("جاهز", false);
+                setStatus("متصل", false);
             } catch (err) {
                 hideTyping();
                 const message = err.name === "AbortError" ? "استغرق الطلب وقتاً طويلاً. تحقق من الاتصال وحاول مرة أخرى." : (err.message || "تعذر الاتصال بالخدمة.");
