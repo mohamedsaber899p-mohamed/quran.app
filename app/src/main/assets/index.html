@@ -1,10 +1,10 @@
 <!DOCTYPE html>
-<html lang="ar" id="e_quran">
+<html lang="ar" dir="rtl" id="e_quran">
 
 <head>
     <meta charset="UTF-8">
     <meta http-equiv="X-UA-Compatible" content="IE=edge">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
     <meta name='robots' content='index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1'>
     <meta property="og:locale" content="ar_AR">
     <meta property="og:type" content="website">
@@ -21,214 +21,167 @@
     <link rel="stylesheet" href="/css/main.css">
     <link rel="stylesheet" href="/css/home.css">
     <link rel="icon" href="/icon/e-quran-black.png" type="image/png">
+    <style>
+        #qaiHostFab {
+            position: fixed;
+            left: max(16px, env(safe-area-inset-left));
+            bottom: max(20px, env(safe-area-inset-bottom));
+            width: 56px;
+            height: 56px;
+            padding: 3px;
+            border-radius: 18px;
+            border: 2px solid rgba(232, 197, 112, 0.9);
+            background: linear-gradient(145deg, #e8d39a, #0a7258 48%, #063c30);
+            box-shadow: 0 9px 28px rgba(0, 0, 0, 0.48), 0 0 0 3px rgba(5, 74, 57, 0.32), inset 0 1px 0 rgba(255, 255, 255, 0.55);
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            z-index: 2147483646;
+            -webkit-tap-highlight-color: transparent;
+            transition: transform 0.16s ease;
+        }
+        #qaiHostFab:active {
+            transform: scale(0.95);
+        }
+        #qaiHostFab img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            border-radius: 14px;
+            display: block;
+            pointer-events: none;
+        }
+        #qaiHostFab::after {
+            content: "AI";
+            position: absolute;
+            bottom: -7px;
+            right: -6px;
+            font: 800 9px system-ui;
+            color: #092c22;
+            background: #f3d78f;
+            border: 1px solid #fff0c2;
+            border-radius: 7px;
+            padding: 2px 5px;
+            line-height: 1;
+            pointer-events: none;
+        }
+        #qaiHostFab.hidden {
+            display: none !important;
+        }
+        #qaiFrame {
+            display: none;
+            position: fixed;
+            inset: 0;
+            width: 100vw;
+            height: 100dvh;
+            border: 0;
+            background: #0b0c10;
+            z-index: 2147483647;
+        }
+        #qaiFrame.open {
+            display: block;
+        }
+    </style>
 </head>
 
 <body>
 
-    <header id="header">
-        <!-- مربوط بالجافاسكربت -->
-    </header>
-
+    <header id="header"></header>
 
     <div id="content">
-
-        <!-- ================ ضع هنا محتوى الصفحة =============== -->
-
         <div id="home_page">
-
-            <!-- قائمة الروابط -->
-
             <div id="home_top">
-
                 <img src="/icon/e-quran-2-471px.webp" alt="المصحف الإلكتروني" id="home_top_ltr" width="471">
-
                 <div id="home_top_rtl">
-
-                    <div>
-                        <a href="/pages/Hijri_Calendar.html">التاريخ الهجري</a>
-                    </div>
-
-                    <div>
-                        <a href="/pages/hisnmuslim/athkar_alsbah_walmsaa'.html">أذكار الصباح / المساء</a>
-                    </div>
-
-                    <div>
-                        <a href="/pages/quran/index.html">فهرس السور</a>
-                    </div>
-
-                    <div>
-                        <a href="/pages/hisnmuslim/index.html">حصن المسلم</a>
-                    </div>
-
-                    <div>
-                        <a href="/pages/tafseer/index.html">التفاسير</a>
-                    </div>
-
-                    <div>
-                        <a href="/pages/readers/index.html">المكتبة الصوتية</a>
-                    </div>
-
-                    <div>
-                        <a href="/pages/albitaqat/index.html">بطاقات القرآن</a>
-                    </div>
-
-                    <div>
-                        <a href="/pages/history/index.html">الموسوعة التاريخية</a>
-                    </div>
-
-                    <div>
-                        <a href="/pages/names_allah.html">اسماء اللَّٰه الحسنى</a>
-                    </div>
-
-                    <div>
-                        <a href="/pages/radio/index.html">اذاعة القران الكريم</a>
-                    </div>
-
+                    <div><a href="/pages/Hijri_Calendar.html">التاريخ الهجري</a></div>
+                    <div><a href="/pages/hisnmuslim/athkar_alsbah_walmsaa'.html">أذكار الصباح / المساء</a></div>
+                    <div><a href="/pages/quran/index.html">فهرس السور</a></div>
+                    <div><a href="/pages/hisnmuslim/index.html">حصن المسلم</a></div>
+                    <div><a href="/pages/tafseer/index.html">التفاسير</a></div>
+                    <div><a href="/pages/readers/index.html">المكتبة الصوتية</a></div>
+                    <div><a href="/pages/albitaqat/index.html">بطاقات القرآن</a></div>
+                    <div><a href="/pages/history/index.html">الموسوعة التاريخية</a></div>
+                    <div><a href="/pages/names_allah.html">اسماء اللَّٰه الحسنى</a></div>
+                    <div><a href="/pages/radio/index.html">اذاعة القران الكريم</a></div>
                 </div>
-
-
             </div>
-
-            <!-- آيات عشوائية -->
 
             <div id="quran_verses_div">
-
                 <h2 id="quran_verses_title">آيات عشوائية</h2>
-
                 <div id="quran_verses">
-                    <p id="quran_verses_ar">
-
-                    </p>
-                    <p id="quran_verses_en">
-
-                    </p>
+                    <p id="quran_verses_ar"></p>
+                    <p id="quran_verses_en"></p>
                 </div>
-
                 <div id="quran_verses_surah">
-                    <p>
-                        الآية رقم :
-
-                        <span id="quran_verses_surah_number">
-
-                        </span>
-
-                    </p>
-
-                    <p>
-                        سورة :
-
-                        <span id="quran_verses_surah_name">
-
-                        </span>
-                    </p>
+                    <p>الآية رقم : <span id="quran_verses_surah_number"></span></p>
+                    <p>سورة : <span id="quran_verses_surah_name"></span></p>
                 </div>
-
-                <div id="quran_verses_copy_notice">
-                    تم النسخ
-                </div>
-
+                <div id="quran_verses_copy_notice">تم النسخ</div>
                 <div id="quran_verses_bt">
-
                     <button id="quran_verses_copy">نسخ</button>
                     <button id="quran_verses_update">تحديث</button>
-
                 </div>
-
             </div>
 
-            <!-- سور عشوائية -->
-
             <div id="surah_random_div">
-
                 <h2>سور عشوائية</h2>
-
-                <h3 id="surah_random_title">
-                    القارئ :
-
-                    <span id="surah_random_title_name">
-
-                    </span>
-                </h3>
-
+                <h3 id="surah_random_title">القارئ : <span id="surah_random_title_name"></span></h3>
                 <audio controls id="surah_random_audio"></audio>
-
-                <p id="surah_random_name">
-
-                </p>
-
+                <p id="surah_random_name"></p>
                 <button id="surah_random_update">تحديث</button>
             </div>
 
-            <!-- اذكار عشوائية -->
-
             <div id="adhkar_random">
-
                 <h2>أذكار عشوائية</h2>
-
-                <p id="adhkar_random_text">
-
-                </p>
-
+                <p id="adhkar_random_text"></p>
                 <audio id="adhkar_random_audio" controls></audio>
-
                 <ul id="adhkar_random_ul">
-                    <li id="adhkar_random_title">
-
-                    </li>
-
-                    <li>
-                        التكرار : <span id="adhkar_random_count"></span>
-                    </li>
+                    <li id="adhkar_random_title"></li>
+                    <li>التكرار : <span id="adhkar_random_count"></span></li>
                 </ul>
-
-                <div id="adhkar_random_notice">
-                    تم النسخ
-                </div>
-
-                <button id="adhkar_random_copy">
-                    نسخ
-                </button>
-
-                <button id="adhkar_random_update">
-                    تحديث
-                </button>
-
+                <div id="adhkar_random_notice">تم النسخ</div>
+                <button id="adhkar_random_copy">نسخ</button>
+                <button id="adhkar_random_update">تحديث</button>
             </div>
-
         </div>
-
-        <!-- ================ ضع هنا محتوى الصفحة =============== -->
-
     </div>
 
+    <footer id="footer"></footer>
 
-    <footer id="footer">
-        <!-- مربوط بالجافاسكربت -->
-    </footer>
+    <button type="button" id="qaiHostFab" title="فتح مساعد المصحف الذكي" aria-label="فتح مساعد المصحف الذكي">
+        <img src="icon/ai-assistant.png" alt="مساعد المصحف الذكي">
+    </button>
 
-    <!-- ربط ملف المساعد الذكي Ai.html -->
-    <iframe id="qaiFrame" src="Ai.html" allow="microphone" style="position:fixed; left:0; bottom:0; width:84px; height:84px; border:0; background:transparent; z-index:99999;"></iframe>
+    <iframe id="qaiFrame" src="Ai.html" allow="microphone" loading="eager"></iframe>
+
     <script>
-        window.addEventListener("message", function (e) {
-            if (!e.data || e.data.type !== "QAI_TOGGLE") return;
+        (function () {
+            const fab = document.getElementById("qaiHostFab");
             const frame = document.getElementById("qaiFrame");
-            if (!frame) return;
-            if (e.data.open) {
-                frame.style.inset = "0";
-                frame.style.width = "100vw";
-                frame.style.height = "100dvh";
-            } else {
-                frame.style.inset = "auto";
-                frame.style.left = "0";
-                frame.style.bottom = "0";
-                frame.style.width = "84px";
-                frame.style.height = "84px";
+            if (!fab || !frame) return;
+
+            function setOpen(isOpen) {
+                const open = Boolean(isOpen);
+                frame.classList.toggle("open", open);
+                fab.classList.toggle("hidden", open);
+                if (frame.contentWindow) {
+                    frame.contentWindow.postMessage({ type: "QAI_HOST_STATE", open }, "*");
+                }
             }
-        });
+
+            fab.addEventListener("click", function () {
+                setOpen(true);
+            });
+
+            window.addEventListener("message", function (e) {
+                if (!e.data || e.data.type !== "QAI_TOGGLE") return;
+                setOpen(Boolean(e.data.open));
+            });
+        })();
     </script>
 
+    <script type="module" src="/js/main.js"></script>
 </body>
-
-<script type="module" src="/js/main.js"></script>
 
 </html>
