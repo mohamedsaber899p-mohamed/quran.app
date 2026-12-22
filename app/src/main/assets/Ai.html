@@ -3,262 +3,128 @@
 
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-  <title>Gemini — مساعد المصحف الذكي</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800&family=IBM+Plex+Sans+Arabic:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>مساعد المصحف الذكي</title>
   <style>
-    :root {
-      --bg-base: #0b0c10;
-      --bg-rail: #12141a;
-      --bg-surface: #181b22;
-      --bg-surface-2: #1f232d;
-      --bg-hover: #262b38;
-      --text-primary: #f1f3f6;
-      --text-secondary: #a1a8b5;
-      --text-muted: #6c7382;
-      --border: rgba(255, 255, 255, 0.08);
-      --border-strong: rgba(255, 255, 255, 0.14);
-
-      /* Gemini Signature Gradient */
-      --g-blue: #4e8df5;
-      --g-purple: #9b72cb;
-      --g-pink: #d96570;
-      --g-cyan: #58c4dd;
-      --gemini-grad: linear-gradient(110deg, #4e8df5 0%, #9b72cb 48%, #d96570 100%);
-      --gemini-grad-soft: linear-gradient(135deg, rgba(78, 141, 245, 0.16), rgba(155, 114, 203, 0.14), rgba(217, 101, 112, 0.12));
-
-      --success: #34d399;
-      --warning: #fbbf24;
-      --danger: #f87171;
-      --radius-lg: 18px;
-      --radius-md: 12px;
-      --radius-sm: 9px;
-      --shadow-glow: 0 0 40px rgba(78, 141, 245, 0.14);
-    }
-
     * {
       margin: 0;
       padding: 0;
       box-sizing: border-box;
-      -webkit-tap-highlight-color: transparent;
+    }
+
+    :root {
+      --bg-primary: #07090e;
+      --bg-secondary: #0f141f;
+      --bg-tertiary: #161d2c;
+      --bg-hover: #1f283b;
+      --accent: #4285f4;
+      --accent-2: #34a853;
+      --accent-gold: #fbbc04;
+      --accent-glow: rgba(66, 133, 244, 0.28);
+      --text-primary: #f1f5f9;
+      --text-secondary: #9fb0c6;
+      --text-muted: #64748b;
+      --border: rgba(255, 255, 255, 0.1);
+      --border-glow: rgba(66, 133, 244, 0.45);
+      --success: #34a853;
+      --error: #ea4335;
+      --warning: #fbbc04;
     }
 
     body {
-      font-family: 'IBM Plex Sans Arabic', 'Cairo', system-ui, sans-serif;
-      background-color: var(--bg-base);
+      font-family: 'Segoe UI', system-ui, -apple-system, "IBM Plex Sans Arabic", sans-serif;
+      background:
+        radial-gradient(1000px 560px at 8% -12%, rgba(66, 133, 244, 0.22), transparent 60%),
+        radial-gradient(820px 500px at 92% 108%, rgba(52, 168, 83, 0.16), transparent 60%),
+        radial-gradient(500px 320px at 50% 45%, rgba(251, 188, 4, 0.05), transparent 65%),
+        var(--bg-primary);
       color: var(--text-primary);
       height: 100dvh;
       overflow: hidden;
       display: flex;
       direction: rtl;
-      -webkit-font-smoothing: antialiased;
     }
 
-    /* Ambient Aurora Background */
-    .aurora {
-      position: fixed;
-      inset: 0;
-      pointer-events: none;
-      z-index: 0;
-      overflow: hidden;
-    }
-
-    .aurora::before,
-    .aurora::after {
-      content: "";
-      position: absolute;
-      width: 58vw;
-      height: 58vw;
-      max-width: 760px;
-      max-height: 760px;
-      border-radius: 50%;
-      filter: blur(110px);
-      opacity: 0.11;
-      animation: drift 16s ease-in-out infinite alternate;
-    }
-
-    .aurora::before {
-      top: -18%;
-      right: -10%;
-      background: radial-gradient(circle, var(--g-blue), var(--g-purple));
-    }
-
-    .aurora::after {
-      bottom: -22%;
-      left: -12%;
-      background: radial-gradient(circle, var(--g-purple), var(--g-pink));
-      animation-delay: -6s;
-    }
-
-    @keyframes drift {
-      0% { transform: translate(0, 0) scale(1); }
-      100% { transform: translate(-4%, 6%) scale(1.08); }
-    }
-
-    /* Sidebar Rail */
+    /* Sidebar */
     .sidebar {
-      width: 260px;
-      background: rgba(18, 20, 26, 0.88);
-      backdrop-filter: blur(28px);
-      -webkit-backdrop-filter: blur(28px);
+      width: 305px;
+      background: rgba(15, 20, 31, 0.94);
+      backdrop-filter: blur(18px);
       border-left: 1px solid var(--border);
       display: flex;
       flex-direction: column;
-      z-index: 200;
+      transition: transform 0.28s cubic-bezier(.22,.61,.36,1);
+      z-index: 120;
       flex-shrink: 0;
-      transition: transform 0.32s cubic-bezier(0.22, 1, 0.36, 1), width 0.25s ease;
     }
 
-    .sidebar-top {
-      padding: 13px 13px 11px;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
+    .sidebar-header {
+      padding: 16px 18px;
       border-bottom: 1px solid var(--border);
-    }
-
-    .brand {
       display: flex;
       align-items: center;
-      gap: 11px;
+      gap: 12px;
     }
 
-    .gemini-star {
-      width: 30px;
-      height: 30px;
-      border-radius: 12px;
-      background: var(--gemini-grad-soft);
-      border: 1px solid rgba(155, 114, 203, 0.35);
+    .logo {
+      width: 40px;
+      height: 40px;
+      background: linear-gradient(135deg, #4285f4, #34a853, #fbbc04, #ea4335);
+      border-radius: 13px;
       display: flex;
       align-items: center;
       justify-content: center;
-      box-shadow: 0 0 22px rgba(78, 141, 245, 0.2);
+      font-weight: 900;
+      font-size: 19px;
+      color: #fff;
+      box-shadow: 0 8px 24px rgba(66, 133, 244, 0.35);
     }
 
-    .brand-title {
-      font-size: 14.5px;
-      font-weight: 700;
-      background: var(--gemini-grad);
-      -webkit-background-clip: text;
-      -webkit-text-fill-color: transparent;
-      line-height: 1.2;
-    }
+    .sidebar-title { font-size: 16px; font-weight: 800; }
+    .sidebar-sub { font-size: 11px; color: var(--text-secondary); margin-top: 1px; }
 
-    .brand-sub {
-      font-size: 11px;
-      color: var(--text-muted);
-    }
-
-    .close-sidebar-btn {
-      display: none;
-      width: 34px;
-      height: 34px;
-      border-radius: 10px;
-      border: 1px solid var(--border);
-      background: var(--bg-surface);
-      color: var(--text-secondary);
-      align-items: center;
-      justify-content: center;
-      cursor: pointer;
-    }
-
-    .sidebar-body {
+    .sidebar-content {
       flex: 1;
       overflow-y: auto;
-      padding: 10px 10px;
-      display: flex;
-      flex-direction: column;
-      gap: 10px;
-    }
-
-    .sidebar-body::-webkit-scrollbar,
-    .messages::-webkit-scrollbar {
-      width: 5px;
-    }
-
-    .sidebar-body::-webkit-scrollbar-thumb,
-    .messages::-webkit-scrollbar-thumb {
-      background: rgba(255, 255, 255, 0.12);
-      border-radius: 999px;
+      padding: 14px 16px;
     }
 
     .new-chat-btn {
       width: 100%;
-      padding: 9px 12px;
-      border-radius: 11px;
-      border: 1px solid rgba(78, 141, 245, 0.28);
-      background: var(--gemini-grad-soft);
+      padding: 11px 14px;
+      border-radius: 13px;
+      border: 1px solid var(--border-glow);
+      background: linear-gradient(135deg, rgba(66, 133, 244, 0.28), rgba(52, 168, 83, 0.18));
       color: var(--text-primary);
       font-family: inherit;
-      font-size: 12.5px;
-      font-weight: 600;
+      font-size: 13.5px;
+      font-weight: 700;
       cursor: pointer;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      gap: 8px;
-      transition: all 0.2s ease;
+      margin-bottom: 14px;
+      transition: transform 0.15s, box-shadow 0.2s;
+      box-shadow: 0 6px 20px rgba(66, 133, 244, 0.16);
     }
 
     .new-chat-btn:hover {
-      border-color: rgba(155, 114, 203, 0.55);
-      box-shadow: 0 6px 24px rgba(78, 141, 245, 0.18);
       transform: translateY(-1px);
+      box-shadow: 0 10px 26px rgba(66, 133, 244, 0.26);
     }
 
-    .search-box {
-      position: relative;
-    }
-
-    .search-box input {
-      width: 100%;
-      padding: 9px 34px 9px 12px;
-      border-radius: 12px;
-      border: 1px solid var(--border);
-      background: var(--bg-surface);
-      color: var(--text-primary);
-      font-family: inherit;
-      font-size: 12.5px;
-      outline: none;
-      transition: border-color 0.2s;
-    }
-
-    .search-box input:focus {
-      border-color: rgba(78, 141, 245, 0.5);
-    }
-
-    .search-box svg {
-      position: absolute;
-      right: 11px;
-      top: 50%;
-      transform: translateY(-50%);
-      color: var(--text-muted);
-      pointer-events: none;
-    }
-
-    .section-head {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      padding: 6px 6px 2px;
+    .section-label {
       font-size: 11.5px;
-      font-weight: 600;
-      color: var(--text-muted);
+      font-weight: 700;
+      color: var(--text-secondary);
+      margin: 14px 0 8px;
+      display: block;
     }
 
-    .history-list {
-      display: flex;
-      flex-direction: column;
-      gap: 4px;
-    }
+    .history-list { display: flex; flex-direction: column; gap: 6px; margin-bottom: 14px; }
 
     .history-empty {
-      text-align: center;
-      font-size: 12px;
+      font-size: 12.5px;
       color: var(--text-muted);
-      padding: 18px 10px;
+      text-align: center;
+      padding: 14px 10px;
       border: 1px dashed var(--border);
       border-radius: 12px;
     }
@@ -268,1196 +134,581 @@
       align-items: center;
       justify-content: space-between;
       gap: 8px;
-      padding: 7px 9px;
-      border-radius: 9px;
+      padding: 8px 10px;
+      border-radius: 11px;
       border: 1px solid transparent;
-      color: var(--text-secondary);
-      font-size: 12px;
-      cursor: pointer;
-      transition: all 0.16s ease;
-    }
-
-    .history-item:hover {
-      background: var(--bg-surface);
-      color: var(--text-primary);
-    }
-
-    .history-item.active {
-      background: var(--bg-surface-2);
-      border-color: rgba(78, 141, 245, 0.35);
-      color: var(--text-primary);
-      font-weight: 500;
-    }
-
-    .history-item-title {
-      flex: 1;
-      overflow: hidden;
-      text-overflow: ellipsis;
-      white-space: nowrap;
-      display: flex;
-      align-items: center;
-      gap: 8px;
-    }
-
-    .history-actions {
-      display: flex;
-      gap: 2px;
-      opacity: 0.7;
-    }
-
-    .history-item:hover .history-actions { opacity: 1; }
-
-    .mini-icon-btn {
-      width: 26px;
-      height: 26px;
-      border-radius: 7px;
-      border: none;
       background: transparent;
-      color: var(--text-muted);
-      cursor: pointer;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      transition: all 0.15s;
-    }
-
-    .mini-icon-btn:hover { background: var(--bg-hover); color: var(--text-primary); }
-    .mini-icon-btn.del:hover { background: rgba(248, 113, 113, 0.16); color: var(--danger); }
-
-    /* Sidebar Footer / Quick Settings Card */
-    .sidebar-footer {
-      padding: 12px;
-      border-top: 1px solid var(--border);
-      background: rgba(11, 12, 16, 0.45);
-      display: flex;
-      flex-direction: column;
-      gap: 8px;
-    }
-
-    .status-row {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      padding: 8px 11px;
-      border-radius: 11px;
-      background: var(--bg-surface);
-      border: 1px solid var(--border);
-      font-size: 12px;
       color: var(--text-secondary);
-    }
-
-    .status-left {
-      display: flex;
-      align-items: center;
-      gap: 8px;
-    }
-
-    .status-dot {
-      width: 8px;
-      height: 8px;
-      border-radius: 50%;
-      background: var(--success);
-      box-shadow: 0 0 12px rgba(52, 211, 153, 0.8);
-    }
-
-    .status-dot.busy { background: var(--warning); box-shadow: 0 0 12px rgba(251, 191, 36, 0.8); }
-    .status-dot.error { background: var(--danger); box-shadow: 0 0 12px rgba(248, 113, 113, 0.8); }
-
-    .settings-trigger {
-      width: 100%;
-      padding: 9px 12px;
-      border-radius: 11px;
-      border: 1px solid var(--border);
-      background: var(--bg-surface);
-      color: var(--text-primary);
-      font-family: inherit;
-      font-size: 12.5px;
-      font-weight: 500;
       cursor: pointer;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      gap: 8px;
-      transition: all 0.16s;
-    }
-
-    .settings-trigger:hover {
-      background: var(--bg-surface-2);
-      border-color: var(--border-strong);
-    }
-
-    /* Main Workspace */
-    .main {
-      flex: 1;
-      display: flex;
-      flex-direction: column;
-      min-width: 0;
-      position: relative;
-      z-index: 1;
-    }
-
-    /* Top Header */
-    .topbar {
-      height: 52px;
-      padding: 0 14px;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      border-bottom: 1px solid var(--border);
-      background: rgba(11, 12, 16, 0.68);
-      backdrop-filter: blur(22px);
-      -webkit-backdrop-filter: blur(22px);
-      flex-shrink: 0;
-    }
-
-    .topbar-right {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-      min-width: 0;
-    }
-
-    .icon-pill-btn {
-      height: 32px;
-      min-width: 32px;
-      padding: 0 11px;
-      border-radius: 11px;
-      border: 1px solid var(--border);
-      background: var(--bg-surface);
-      color: var(--text-secondary);
-      font-family: inherit;
-      font-size: 12.5px;
-      font-weight: 500;
-      cursor: pointer;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      gap: 6px;
-      transition: all 0.18s;
-    }
-
-    .icon-pill-btn:hover {
-      background: var(--bg-surface-2);
-      color: var(--text-primary);
-      border-color: var(--border-strong);
-    }
-
-    .icon-pill-btn.active {
-      background: rgba(78, 141, 245, 0.14);
-      border-color: rgba(78, 141, 245, 0.4);
-      color: #93c5fd;
-    }
-
-    /* Model Selector Pill */
-    .model-pill {
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-      height: 32px;
-      padding: 0 10px;
-      border-radius: 999px;
-      border: 1px solid var(--border);
-      background: var(--bg-surface);
-      color: var(--text-primary);
-      font-family: inherit;
-      font-size: 12px;
-      font-weight: 600;
-      cursor: pointer;
-      transition: all 0.18s;
-    }
-
-    .model-pill:hover {
-      border-color: rgba(155, 114, 203, 0.45);
-      background: var(--bg-surface-2);
-    }
-
-    .model-pill .dot-grad {
-      width: 8px;
-      height: 8px;
-      border-radius: 50%;
-      background: var(--gemini-grad);
-    }
-
-    .chat-title-chip {
       font-size: 13px;
-      color: var(--text-secondary);
-      max-width: 220px;
-      overflow: hidden;
-      text-overflow: ellipsis;
-      white-space: nowrap;
+      transition: all 0.18s;
     }
 
-    .topbar-left {
-      display: flex;
-      align-items: center;
-      gap: 8px;
+    .history-item:hover { background: var(--bg-tertiary); color: var(--text-primary); }
+    .history-item.active {
+      background: linear-gradient(135deg, rgba(66, 133, 244, 0.18), rgba(52, 168, 83, 0.08));
+      border-color: var(--border-glow);
+      color: var(--text-primary);
+      font-weight: 700;
     }
 
-    /* Messages Stream */
-    .messages {
-      flex: 1;
-      overflow-y: auto;
-      padding: 16px 14px 12px;
-      scroll-behavior: smooth;
-    }
+    .history-title { flex: 1; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+    .history-actions { display: flex; gap: 4px; flex-shrink: 0; }
 
-    .stream-wrap {
-      max-width: 740px;
-      margin: 0 auto;
-      width: 100%;
-    }
-
-    /* Welcome Hero (Gemini Style) */
-    .welcome {
-      min-height: calc(100dvh - 180px);
-      display: flex;
-      flex-direction: column;
-      justify-content: center;
-      padding: 24px 6px;
-    }
-
-    .welcome-badge {
+    .history-mini-btn {
+      width: 28px;
+      height: 28px;
       display: inline-flex;
       align-items: center;
+      justify-content: center;
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      background: rgba(30, 41, 59, 0.72);
+      color: #cbd5e1;
+      cursor: pointer;
+      border-radius: 8px;
+      transition: all 0.18s ease;
+    }
+
+    .history-mini-btn:active { transform: scale(0.92); }
+
+    .history-mini-btn.edit:hover {
+      color: #60a5fa;
+      background: rgba(59, 130, 246, 0.16);
+      border-color: rgba(59, 130, 246, 0.45);
+    }
+
+    .history-mini-btn.del:hover {
+      color: #f87171;
+      background: rgba(239, 68, 68, 0.16);
+      border-color: rgba(239, 68, 68, 0.45);
+    }
+
+    .api-status {
+      display: flex;
+      align-items: center;
       gap: 8px;
-      width: fit-content;
-      padding: 6px 14px;
-      border-radius: 999px;
-      border: 1px solid rgba(155, 114, 203, 0.35);
-      background: rgba(155, 114, 203, 0.1);
-      color: #d8b4fe;
-      font-size: 12px;
+      padding: 9px 12px;
+      background: var(--bg-tertiary);
+      border: 1px solid var(--border);
+      border-radius: 11px;
+      font-size: 12.5px;
+      margin-bottom: 12px;
+    }
+
+    .status-dot { width: 8px; height: 8px; border-radius: 50%; background: var(--success); box-shadow: 0 0 10px rgba(52,168,83,0.75); }
+    .status-dot.error { background: var(--error); box-shadow: 0 0 10px rgba(234,67,53,0.75); }
+    .status-dot.busy { background: var(--warning); box-shadow: 0 0 10px rgba(251,188,4,0.75); }
+
+    .input-group { margin-bottom: 12px; }
+    .input-label { display: block; font-size: 12.5px; color: var(--text-secondary); margin-bottom: 6px; }
+
+    .input-field {
+      width: 100%;
+      padding: 9px 11px;
+      background: var(--bg-tertiary);
+      border: 1px solid var(--border);
+      border-radius: 11px;
+      color: var(--text-primary);
+      font-size: 13px;
+      font-family: inherit;
+    }
+
+    .input-field:focus { outline: none; border-color: var(--accent); box-shadow: 0 0 0 3px var(--accent-glow); }
+    textarea.input-field { resize: vertical; min-height: 70px; line-height: 1.5; }
+
+    .btn {
+      padding: 9px 12px;
+      border: 1px solid var(--border);
+      border-radius: 11px;
+      font-size: 13px;
       font-weight: 600;
+      cursor: pointer;
+      font-family: inherit;
+      background: var(--bg-tertiary);
+      color: var(--text-primary);
+      width: 100%;
+      margin-bottom: 8px;
+      transition: background 0.18s;
+    }
+    .btn:hover { background: var(--bg-hover); }
+
+    .backdrop { display: none; position: fixed; inset: 0; background: rgba(0,0,0,0.6); z-index: 105; }
+    .backdrop.show { display: block; }
+
+    /* Main */
+    .main { flex: 1; display: flex; flex-direction: column; min-width: 0; }
+
+    .chat-header {
+      padding: 13px 20px;
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      background: rgba(15, 20, 31, 0.82);
+      backdrop-filter: blur(16px);
+    }
+
+    .chat-header-title { font-size: 16px; font-weight: 800; display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+
+    .model-badge {
+      background: linear-gradient(135deg, rgba(66,133,244,0.18), rgba(52,168,83,0.14));
+      padding: 4px 12px;
+      border-radius: 999px;
+      font-size: 11.5px;
+      color: #dbeafe;
+      border: 1px solid rgba(66,133,244,0.32);
+    }
+
+    .header-actions { display: flex; gap: 8px; }
+
+    .icon-btn {
+      text-decoration: none;
+      height: 36px;
+      padding: 0 12px;
+      border-radius: 11px;
+      border: 1px solid var(--border);
+      background: var(--bg-tertiary);
+      color: var(--text-secondary);
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      font-family: inherit;
+      font-size: 12.5px;
+      transition: all 0.18s;
+    }
+
+    .icon-btn:hover { background: var(--bg-hover); color: var(--text-primary); border-color: var(--border-glow); }
+    .icon-btn.active { border-color: var(--accent-2); color: #86efac; background: rgba(52,168,83,0.12); }
+
+    /* Messages */
+    .messages-container { flex: 1; overflow-y: auto; padding: 22px 20px; scroll-behavior: smooth; }
+
+    .welcome-screen {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      height: 100%;
+      text-align: center;
+      padding: 24px 14px;
+    }
+
+    .welcome-icon {
+      width: 84px;
+      height: 84px;
+      background: linear-gradient(135deg, #4285f4, #34a853, #fbbc04);
+      border-radius: 26px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 38px;
       margin-bottom: 18px;
+      box-shadow: 0 18px 44px rgba(66,133,244,0.32);
+      animation: floatSlow 3.5s ease-in-out infinite;
+    }
+
+    @keyframes floatSlow {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-6px); }
     }
 
     .welcome-title {
-      font-size: clamp(26px, 4vw, 38px);
-      font-weight: 800;
-      line-height: 1.2;
-      background: var(--gemini-grad);
+      font-size: 27px;
+      font-weight: 900;
+      margin-bottom: 10px;
+      background: linear-gradient(135deg, #ffffff, #93c5fd, #86efac);
       -webkit-background-clip: text;
       -webkit-text-fill-color: transparent;
-      margin-bottom: 8px;
     }
 
-    .welcome-sub {
-      font-size: clamp(15px, 2.2vw, 20px);
-      font-weight: 500;
-      color: var(--text-secondary);
-      margin-bottom: 20px;
-      line-height: 1.4;
-    }
+    .welcome-subtitle { font-size: 14.5px; color: var(--text-secondary); max-width: 540px; line-height: 1.75; margin-bottom: 22px; }
 
-    .prompt-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(185px, 1fr));
-      gap: 9px;
-      width: 100%;
-    }
+    .quick-prompts { display: flex; flex-wrap: wrap; gap: 8px; justify-content: center; max-width: 620px; }
 
-    .prompt-card {
-      position: relative;
-      text-align: right;
-      padding: 12px;
-      border-radius: 14px;
+    .quick-chip {
+      padding: 9px 15px;
+      border-radius: 999px;
       border: 1px solid var(--border);
-      background: rgba(24, 27, 34, 0.78);
-      backdrop-filter: blur(12px);
+      background: rgba(22, 29, 44, 0.85);
       color: var(--text-primary);
       font-family: inherit;
-      cursor: pointer;
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
-      min-height: 92px;
-      transition: all 0.22s ease;
-    }
-
-    .prompt-card:hover {
-      background: var(--bg-surface-2);
-      border-color: rgba(78, 141, 245, 0.4);
-      transform: translateY(-3px);
-      box-shadow: 0 12px 28px rgba(0, 0, 0, 0.35);
-    }
-
-    .prompt-card-text {
       font-size: 12.5px;
-      font-weight: 500;
-      line-height: 1.55;
-      color: var(--text-primary);
+      cursor: pointer;
+      transition: all 0.18s;
     }
 
-    .prompt-card-footer {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      margin-top: 12px;
+    .quick-chip:hover {
+      border-color: var(--border-glow);
+      background: var(--bg-hover);
+      transform: translateY(-2px);
+      box-shadow: 0 8px 20px rgba(66,133,244,0.16);
     }
 
-    .prompt-tag {
-      font-size: 11px;
-      color: var(--text-muted);
+    .message { display: flex; gap: 12px; margin-bottom: 20px; animation: popIn 0.22s ease; }
+
+    @keyframes popIn {
+      from { opacity: 0; transform: translateY(8px); }
+      to { opacity: 1; transform: translateY(0); }
     }
 
-    .prompt-icon {
-      width: 26px;
-      height: 26px;
-      border-radius: 8px;
-      background: var(--bg-base);
-      border: 1px solid var(--border);
+    .message-avatar {
+      width: 38px;
+      height: 38px;
+      border-radius: 13px;
       display: flex;
       align-items: center;
       justify-content: center;
       font-size: 15px;
-    }
-
-    /* Message Rows */
-    .msg-row {
-      display: flex;
-      gap: 10px;
-      margin-bottom: 16px;
-      animation: msgIn 0.24s ease;
-    }
-
-    @keyframes msgIn {
-      from { opacity: 0; transform: translateY(10px); }
-      to { opacity: 1; transform: translateY(0); }
-    }
-
-    .msg-row.user {
-      justify-content: flex-start;
-      flex-direction: row-reverse;
-    }
-
-    .avatar {
-      width: 28px;
-      height: 28px;
-      border-radius: 9px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
+      font-weight: 900;
       flex-shrink: 0;
-      margin-top: 2px;
     }
 
-    .avatar.assistant {
-      background: var(--gemini-grad-soft);
-      border: 1px solid rgba(155, 114, 203, 0.35);
-      box-shadow: 0 0 18px rgba(78, 141, 245, 0.18);
-    }
+    .message-avatar.user { background: linear-gradient(135deg, #4285f4, #1d4ed8); color: #fff; box-shadow: 0 6px 16px rgba(66,133,244,0.28); }
+    .message-avatar.assistant { background: linear-gradient(135deg, #34a853, #059669); color: #fff; box-shadow: 0 6px 16px rgba(52,168,83,0.25); }
 
-    .avatar.user {
-      background: var(--bg-surface-2);
-      border: 1px solid var(--border-strong);
-      color: var(--text-primary);
-      font-size: 13px;
-      font-weight: 700;
-    }
-
-    .bubble {
-      max-width: 86%;
-      min-width: 0;
-    }
-
-    .msg-row.user .bubble {
-      background: #232836;
-      border: 1px solid rgba(255, 255, 255, 0.09);
-      border-radius: 20px 20px 4px 20px;
-      padding: 10px 14px;
-      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.22);
-    }
-
-    .msg-row.assistant .bubble {
+    .message-content {
       flex: 1;
-      max-width: 100%;
-      background: rgba(24, 27, 34, 0.55);
+      min-width: 0;
+      background: linear-gradient(180deg, rgba(255,255,255,0.04), rgba(255,255,255,0.015));
       border: 1px solid var(--border);
-      border-radius: 20px 20px 20px 4px;
-      padding: 11px 14px;
+      border-radius: 16px;
+      padding: 13px 16px;
+      box-shadow: 0 8px 24px rgba(0,0,0,0.18);
     }
 
-    .msg-header {
-      display: flex;
-      align-items: center;
-      gap: 8px;
-      margin-bottom: 6px;
-      font-size: 11.5px;
-      color: var(--text-muted);
+    .message.user .message-content {
+      background: linear-gradient(135deg, rgba(66,133,244,0.14), rgba(29,78,216,0.07));
+      border-color: rgba(66,133,244,0.32);
     }
 
-    .msg-author {
-      font-weight: 600;
-      color: var(--text-secondary);
-    }
+    .message-header { display: flex; align-items: center; gap: 8px; margin-bottom: 6px; }
+    .message-author { font-size: 13.5px; font-weight: 800; }
+    .message-time { font-size: 11.5px; color: var(--text-muted); }
 
-    .msg-text {
-      font-size: 13.5px;
-      line-height: 1.72;
-      color: var(--text-primary);
-      word-wrap: break-word;
-    }
+    .message-text { font-size: 15px; line-height: 1.85; color: var(--text-primary); white-space: pre-wrap; word-wrap: break-word; }
 
-    .msg-text p { margin-bottom: 10px; }
-    .msg-text p:last-child { margin-bottom: 0; }
-    .msg-text strong { color: #fff; font-weight: 700; }
-    .msg-text code {
-      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
-      font-size: 13px;
-      background: rgba(255, 255, 255, 0.08);
-      padding: 2px 6px;
-      border-radius: 6px;
-      color: #93c5fd;
-    }
+    .message-media { margin-top: 10px; display: flex; flex-direction: column; gap: 8px; }
+    .message-media img { max-width: 320px; max-height: 240px; border-radius: 12px; border: 1px solid var(--border); }
 
-    .code-card {
-      margin: 12px 0;
-      border-radius: 14px;
-      border: 1px solid var(--border-strong);
-      background: #0d0f14;
-      overflow: hidden;
-      direction: ltr;
-      text-align: left;
-    }
-
-    .code-card-head {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      padding: 8px 14px;
-      background: #171a22;
-      border-bottom: 1px solid var(--border);
-      font-size: 11.5px;
-      color: var(--text-secondary);
-      font-family: ui-monospace, monospace;
-    }
-
-    .code-copy-btn {
-      border: 1px solid var(--border);
-      background: var(--bg-surface);
-      color: var(--text-primary);
-      font-size: 11px;
-      padding: 3px 9px;
-      border-radius: 7px;
-      cursor: pointer;
-    }
-
-    .code-card pre {
-      padding: 14px;
-      overflow-x: auto;
-      font-size: 13px;
-      line-height: 1.6;
-      color: #e2e8f0;
-      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
-    }
-
-    .msg-media {
-      margin-top: 10px;
-      display: flex;
-      flex-direction: column;
-      gap: 8px;
-    }
-
-    .msg-media img {
-      max-width: 260px;
-      max-height: 240px;
-      border-radius: 14px;
-      border: 1px solid var(--border-strong);
-      object-fit: cover;
-    }
-
-    .file-card {
+    .file-pill {
       display: inline-flex;
       align-items: center;
-      gap: 9px;
+      gap: 8px;
       padding: 8px 12px;
-      border-radius: 11px;
-      background: var(--bg-base);
+      border-radius: 10px;
+      background: var(--bg-tertiary);
       border: 1px solid var(--border);
-      font-size: 12.5px;
-      color: var(--text-secondary);
+      font-size: 13px;
       width: fit-content;
     }
 
-    .msg-actions {
-      display: flex;
-      align-items: center;
-      gap: 6px;
-      margin-top: 12px;
-      padding-top: 10px;
-      border-top: 1px solid var(--border);
-      flex-wrap: wrap;
-    }
+    .message-actions { display: flex; gap: 8px; margin-top: 10px; flex-wrap: wrap; }
 
-    .msg-action {
-      height: 30px;
-      padding: 0 11px;
-      border-radius: 8px;
-      border: 1px solid transparent;
-      background: transparent;
-      color: var(--text-muted);
-      font-family: inherit;
+    .message-action-btn {
+      padding: 5px 12px;
       font-size: 12px;
-      font-weight: 500;
+      border-radius: 9px;
+      border: 1px solid var(--border);
+      background: var(--bg-tertiary);
+      color: var(--text-secondary);
       cursor: pointer;
-      display: inline-flex;
-      align-items: center;
-      gap: 5px;
+      font-family: inherit;
       transition: all 0.15s;
     }
 
-    .msg-action:hover {
-      background: var(--bg-hover);
-      color: var(--text-primary);
-      border-color: var(--border);
-    }
+    .message-action-btn:hover { background: var(--bg-hover); color: var(--text-primary); border-color: var(--border-glow); }
+    .message-action-btn.speaking { border-color: var(--accent-2); color: #86efac; background: rgba(52,168,83,0.14); }
 
-    .msg-action.speaking {
-      background: rgba(78, 141, 245, 0.16);
-      border-color: rgba(78, 141, 245, 0.4);
-      color: #93c5fd;
-    }
+    /* Typing */
+    .typing-indicator { display: none; align-items: center; gap: 12px; padding: 0 20px 12px; }
+    .typing-indicator.active { display: flex; }
 
-    /* Thinking Shimmer (Gemini Style) */
-    .thinking-row {
-      display: none;
-      max-width: 740px;
-      margin: 0 auto 14px;
-      padding: 0 18px;
-      gap: 14px;
-      align-items: center;
-    }
-
-    .thinking-row.active { display: flex; }
-
-    .thinking-card {
-      flex: 1;
-      padding: 14px 18px;
-      border-radius: 18px;
-      background: var(--bg-surface);
+    .typing-dots {
+      display: flex;
+      gap: 5px;
+      padding: 12px 16px;
+      background: var(--bg-tertiary);
       border: 1px solid var(--border);
-      display: flex;
-      flex-direction: column;
-      gap: 8px;
+      border-radius: 14px;
     }
 
-    .shimmer-bar {
-      height: 10px;
-      border-radius: 999px;
-      background: linear-gradient(90deg, rgba(78, 141, 245, 0.15), rgba(155, 114, 203, 0.45), rgba(217, 101, 112, 0.25), rgba(78, 141, 245, 0.15));
-      background-size: 220% 100%;
-      animation: shimmer 1.6s linear infinite;
+    .typing-dots span {
+      width: 8px;
+      height: 8px;
+      background: var(--accent);
+      border-radius: 50%;
+      animation: bounce 1.3s infinite ease-in-out;
+    }
+    .typing-dots span:nth-child(2) { animation-delay: 0.18s; }
+    .typing-dots span:nth-child(3) { animation-delay: 0.36s; }
+
+    @keyframes bounce {
+      0%, 80%, 100% { transform: translateY(0); opacity: 0.5; }
+      40% { transform: translateY(-6px); opacity: 1; }
     }
 
-    .shimmer-bar.w1 { width: 78%; }
-    .shimmer-bar.w2 { width: 52%; }
-
-    @keyframes shimmer {
-      0% { background-position: 200% 0; }
-      100% { background-position: -200% 0; }
-    }
-
-    /* Floating Gemini Composer */
-    .composer-area {
-      padding: 8px 14px 12px;
-      background: linear-gradient(to top, var(--bg-base) 65%, transparent);
-      flex-shrink: 0;
-    }
-
-    .composer-wrap {
-      max-width: 740px;
-      margin: 0 auto;
-    }
-
-    .attachments-bar {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 8px;
-      margin-bottom: 10px;
-    }
-
-    .att-chip {
+    /* Attachments */
+    .attachments-bar { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 10px; }
+    .attach-chip {
       display: inline-flex;
       align-items: center;
       gap: 8px;
       padding: 6px 12px;
       border-radius: 999px;
-      background: var(--bg-surface-2);
-      border: 1px solid rgba(78, 141, 245, 0.35);
-      font-size: 12px;
-      color: var(--text-primary);
+      background: var(--bg-tertiary);
+      border: 1px solid var(--border);
+      font-size: 12.5px;
+    }
+    .attach-chip button { border: none; background: transparent; color: var(--error); font-size: 16px; cursor: pointer; }
+
+    /* Input */
+    .input-area {
+      padding: 12px 18px 18px;
+      border-top: 1px solid var(--border);
+      background: rgba(15, 20, 31, 0.9);
+      backdrop-filter: blur(16px);
     }
 
-    .att-chip button {
-      border: none;
-      background: transparent;
-      color: var(--danger);
-      font-size: 15px;
-      cursor: pointer;
-      line-height: 1;
-    }
-
-    .composer-shell {
-      position: relative;
-      border-radius: 16px;
-      padding: 1px;
-      background: var(--border-strong);
-      transition: background 0.25s ease, box-shadow 0.25s ease;
-    }
-
-    .composer-shell:focus-within {
-      background: var(--gemini-grad);
-      box-shadow: var(--shadow-glow);
-    }
-
-    .composer {
-      background: var(--bg-surface);
-      border-radius: 21px;
-      padding: 7px 11px 7px 10px;
+    .input-wrapper {
       display: flex;
-      flex-direction: column;
       gap: 8px;
+      align-items: flex-end;
+      background: rgba(7, 9, 14, 0.9);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 9px 11px;
+      transition: border-color 0.2s, box-shadow 0.2s;
     }
 
-    .composer-input {
-      width: 100%;
-      background: transparent;
-      border: none;
-      outline: none;
-      color: var(--text-primary);
-      font-family: inherit;
-      font-size: 13.5px;
-      line-height: 1.5;
-      resize: none;
-      min-height: 28px;
-      max-height: 180px;
-      padding: 4px 4px;
-    }
-
-    .composer-input::placeholder {
-      color: var(--text-muted);
-    }
-
-    .composer-bar {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 8px;
-    }
-
-    .composer-tools {
-      display: flex;
-      align-items: center;
-      gap: 6px;
+    .input-wrapper:focus-within {
+      border-color: var(--border-glow);
+      box-shadow: 0 0 0 4px var(--accent-glow);
     }
 
     .tool-btn {
-      height: 30px;
-      padding: 0 9px;
-      border-radius: 999px;
-      border: 1px solid transparent;
-      background: var(--bg-surface-2);
+      width: 38px;
+      height: 38px;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      background: var(--bg-tertiary);
       color: var(--text-secondary);
-      font-family: inherit;
-      font-size: 12px;
       cursor: pointer;
-      display: inline-flex;
+      display: flex;
       align-items: center;
       justify-content: center;
-      gap: 6px;
-      transition: all 0.16s;
+      flex-shrink: 0;
+      transition: all 0.15s;
     }
 
-    .tool-btn:hover {
-      background: var(--bg-hover);
+    .tool-btn:hover { background: var(--bg-hover); color: var(--text-primary); border-color: var(--border-glow); }
+    .tool-btn.recording { background: var(--error); border-color: var(--error); color: #fff; box-shadow: 0 0 18px rgba(234,67,53,0.5); }
+
+    .chat-input {
+      flex: 1;
+      background: transparent;
+      border: none;
       color: var(--text-primary);
-      border-color: var(--border);
-    }
-
-    .tool-btn.recording {
-      background: rgba(248, 113, 113, 0.2);
-      border-color: var(--danger);
-      color: var(--danger);
-      animation: pulseRec 1.2s infinite;
-    }
-
-    @keyframes pulseRec {
-      0%, 100% { box-shadow: 0 0 0 0 rgba(248, 113, 113, 0.4); }
-      50% { box-shadow: 0 0 0 6px rgba(248, 113, 113, 0); }
+      font-size: 15px;
+      font-family: inherit;
+      resize: none;
+      max-height: 180px;
+      min-height: 24px;
+      line-height: 1.5;
+      outline: none;
+      padding: 6px 4px;
     }
 
     .send-btn {
-      width: 32px;
-      height: 32px;
-      border-radius: 50%;
+      width: 42px;
+      height: 42px;
+      border-radius: 13px;
       border: none;
-      background: var(--gemini-grad);
+      background: linear-gradient(135deg, #4285f4, #2563eb);
       color: #fff;
       cursor: pointer;
       display: flex;
       align-items: center;
       justify-content: center;
       flex-shrink: 0;
-      box-shadow: 0 4px 16px rgba(78, 141, 245, 0.35);
-      transition: transform 0.15s, opacity 0.15s;
+      box-shadow: 0 6px 18px rgba(66,133,244,0.35);
     }
 
-    .send-btn:hover:not(:disabled) { transform: scale(1.05); }
-    .send-btn:disabled {
-      background: var(--bg-hover);
-      color: var(--text-muted);
-      box-shadow: none;
-      cursor: not-allowed;
-    }
-
-    .composer-hint {
-      text-align: center;
-      font-size: 10.5px;
-      color: var(--text-muted);
-      margin-top: 6px;
-    }
-
-    /* Settings Modal */
-    .modal-backdrop {
-      display: none;
-      position: fixed;
-      inset: 0;
-      background: rgba(0, 0, 0, 0.68);
-      backdrop-filter: blur(6px);
-      z-index: 400;
-      align-items: center;
-      justify-content: center;
-      padding: 16px;
-    }
-
-    .modal-backdrop.open { display: flex; }
-
-    .modal {
-      width: 100%;
-      max-width: 480px;
-      background: var(--bg-rail);
-      border: 1px solid var(--border-strong);
-      border-radius: 16px;
-      padding: 18px;
-      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.6);
-      animation: msgIn 0.2s ease;
-    }
-
-    .modal-head {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      margin-bottom: 18px;
-    }
-
-    .modal-title { font-size: 16px; font-weight: 700; }
-
-    .field { margin-bottom: 14px; }
-    .field label { display: block; font-size: 12.5px; color: var(--text-secondary); margin-bottom: 6px; }
-
-    .field select,
-    .field textarea {
-      width: 100%;
-      padding: 11px 13px;
-      border-radius: 12px;
-      border: 1px solid var(--border-strong);
-      background: var(--bg-surface);
-      color: var(--text-primary);
-      font-family: inherit;
-      font-size: 13.5px;
-      outline: none;
-    }
-
-    .field textarea { min-height: 92px; resize: vertical; line-height: 1.6; }
-
-    .modal-actions {
-      display: flex;
-      gap: 8px;
-      margin-top: 18px;
-    }
-
-    .btn-primary {
-      flex: 1;
-      padding: 11px 16px;
-      border-radius: 12px;
-      border: none;
-      background: var(--gemini-grad);
-      color: #fff;
-      font-family: inherit;
-      font-size: 12.5px;
-      font-weight: 600;
-      cursor: pointer;
-    }
-
-    .btn-secondary {
-      padding: 11px 16px;
-      border-radius: 12px;
-      border: 1px solid var(--border-strong);
-      background: var(--bg-surface);
-      color: var(--text-primary);
-      font-family: inherit;
-      font-size: 13.5px;
-      cursor: pointer;
-    }
-
-    .btn-danger {
-      padding: 11px 16px;
-      border-radius: 12px;
-      border: 1px solid rgba(248, 113, 113, 0.35);
-      background: rgba(248, 113, 113, 0.12);
-      color: var(--danger);
-      font-family: inherit;
-      font-size: 12px;
-      cursor: pointer;
-    }
-
-    /* Drawer Backdrop */
-    .drawer-backdrop {
-      display: none;
-      position: fixed;
-      inset: 0;
-      background: rgba(0, 0, 0, 0.6);
-      backdrop-filter: blur(4px);
-      z-index: 150;
-    }
-    .drawer-backdrop.show { display: block; }
+    .send-btn:disabled { background: var(--text-muted); box-shadow: none; cursor: not-allowed; }
+    .input-hint { text-align: center; font-size: 11.5px; color: var(--text-muted); margin-top: 8px; }
 
     /* Toast */
     .toast {
       position: fixed;
-      bottom: 22px;
-      left: 22px;
-      padding: 11px 17px;
+      bottom: 24px;
+      left: 24px;
+      padding: 12px 18px;
       border-radius: 12px;
-      font-size: 12px;
-      font-weight: 600;
-      z-index: 900;
-      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.45);
-      animation: msgIn 0.2s ease;
+      font-size: 13.5px;
+      font-weight: 700;
+      z-index: 1000;
+      box-shadow: 0 12px 30px rgba(0,0,0,0.45);
     }
-    .toast.success { background: #064e3b; color: #6ee7b7; border: 1px solid #10b981; }
-    .toast.error { background: #7f1d1d; color: #fecaca; border: 1px solid #ef4444; }
-    .toast.warning { background: #78350f; color: #fde68a; border: 1px solid #f59e0b; }
+    .toast.error { background: var(--error); color: #fff; }
+    .toast.success { background: var(--success); color: #fff; }
+    .toast.warning { background: var(--warning); color: #111; }
 
-    @media (max-width: 820px) {
-      .sidebar {
-        position: fixed;
-        right: 0;
-        top: 0;
-        height: 100dvh;
-        transform: translateX(100%);
-      }
+    @media (max-width: 768px) {
+      .sidebar { position: fixed; right: 0; top: 0; height: 100dvh; transform: translateX(100%); }
       .sidebar.open { transform: translateX(0); }
-      .close-sidebar-btn { display: flex; }
-      .chat-title-chip { display: none; }
-      .topbar { padding: 0 12px; }
-      .messages { padding: 16px 12px; }
-      .composer-area { padding: 8px 10px 12px; }
-      .tool-label { display: none; }
-      .bubble { max-width: 92%; }
+      .chat-header { padding: 12px 14px; }
+      .messages-container { padding: 14px; }
+      .input-area { padding: 10px 12px 14px; }
     }
-  
-    body.qai-compact {
-      background: transparent !important;
-      overflow: hidden !important;
-      margin: 0 !important;
-      padding: 0 !important;
-      width: 100vw !important;
-      height: 100dvh !important;
-      display: block !important;
-      position: relative !important;
-    }
-    body.qai-compact .aurora,
-    body.qai-compact .sidebar,
-    body.qai-compact .main,
-    body.qai-compact .drawer-backdrop,
-    body.qai-compact .modal-backdrop {
-      display: none !important;
-    }
-    .qai-launcher-btn {
-      display: none;
-      position: fixed !important;
-      left: max(16px, env(safe-area-inset-left)) !important;
-      bottom: max(20px, env(safe-area-inset-bottom)) !important;
-      top: auto !important;
-      right: auto !important;
-      transform: none !important;
-      margin: 0 !important;
-      width: 56px;
-      height: 56px;
-      padding: 3px;
-      border-radius: 18px;
-      border: 2px solid rgba(232, 197, 112, 0.9);
-      background: linear-gradient(145deg, #e8d39a, #0a7258 48%, #063c30);
-      box-shadow: 0 9px 28px rgba(0, 0, 0, 0.48), 0 0 0 3px rgba(5, 74, 57, 0.32), inset 0 1px 0 rgba(255, 255, 255, 0.55);
-      cursor: pointer;
-      align-items: center;
-      justify-content: center;
-      z-index: 2147483647 !important;
-      touch-action: manipulation;
-      user-select: none;
-      overflow: visible;
-    }
-    .qai-launcher-btn::after {
-      content: "AI";
-      position: absolute;
-      bottom: -7px;
-      right: -6px;
-      font: 800 9px system-ui;
-      color: #092c22;
-      background: #f3d78f;
-      border: 1px solid #fff0c2;
-      border-radius: 7px;
-      padding: 2px 5px;
-      line-height: 1;
-      pointer-events: none;
-    }
-    .qai-launcher-btn img {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      border-radius: 14px;
-      display: block;
-      pointer-events: none;
-    }
-    body.qai-compact .qai-launcher-btn {
-      display: none !important;
-    }
-
   </style>
 </head>
 
 <body>
+  <div class="backdrop" id="backdrop"></div>
 
-  <button type="button" class="qai-launcher-btn" id="qaiLauncherBtn" title="فتح مساعد المصحف الذكي">
-    <img src="icon/ai-assistant.png" alt="مساعد المصحف الذكي">
-  </button>
-
-  <div class="aurora"></div>
-  <div class="drawer-backdrop" id="drawerBackdrop"></div>
-
-  <!-- Sidebar -->
   <aside class="sidebar" id="sidebar">
-    <div class="sidebar-top">
-      <div class="brand">
-        <div class="gemini-star">
-          <svg width="20" height="20" viewBox="0 0 24 24" fill="none">
-            <path d="M12 2C12 7.523 16.477 12 22 12C16.477 12 12 16.477 12 22C12 16.477 7.523 12 2 12C7.523 12 12 7.523 12 2Z" fill="url(#gStar1)"/>
-            <defs>
-              <linearGradient id="gStar1" x1="2" y1="2" x2="22" y2="22" gradientUnits="userSpaceOnUse">
-                <stop stop-color="#4e8df5"/>
-                <stop offset="0.5" stop-color="#9b72cb"/>
-                <stop offset="1" stop-color="#d96570"/>
-              </linearGradient>
-            </defs>
-          </svg>
-        </div>
-        <div>
-          <div class="brand-title">Gemini</div>
-          <div class="brand-sub">مساعد المصحف الذكي</div>
-        </div>
+    <div class="sidebar-header">
+      <div class="logo">م</div>
+      <div>
+        <div class="sidebar-title">مساعد المصحف الذكي</div>
+        <div class="sidebar-sub">نسخة مطوّرة</div>
       </div>
-      <button type="button" class="close-sidebar-btn" id="closeSidebarBtn" aria-label="إغلاق">✕</button>
     </div>
 
-    <div class="sidebar-body">
-      <button type="button" class="new-chat-btn" id="newChatBtn">
-        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
-        محادثة جديدة
-      </button>
+    <div class="sidebar-content">
+      <button type="button" class="new-chat-btn" id="newChatBtn">+ محادثة جديدة</button>
 
-      <div class="search-box">
-        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
-        <input type="text" id="historySearch" placeholder="ابحث في المحادثات...">
-      </div>
-
-      <div class="section-head">
-        <span>المحادثات الأخيرة</span>
-        <span id="chatCount">0</span>
-      </div>
-
+      <span class="section-label">المحادثات المحفوظة</span>
       <div class="history-list" id="historyList"></div>
-    </div>
 
-    <div class="sidebar-footer">
-      <div class="status-row">
-        <div class="status-left">
-          <span class="status-dot" id="statusDot"></span>
-          <span id="statusText">متصل وجاهز</span>
-        </div>
-        <span id="activeModelShort" style="color:var(--text-muted);font-size:11px;">2.5 Flash</span>
-      </div>
-      <button type="button" class="settings-trigger" id="openSettingsBtn">
-        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
-        الإعدادات والموديل
-      </button>
-    </div>
-  </aside>
-
-  <!-- Main -->
-  <main class="main">
-    <header class="topbar">
-      <div class="topbar-right">
-        <button type="button" class="icon-pill-btn" id="menuBtn" title="القائمة">
-          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
-        </button>
-        <button type="button" class="model-pill" id="modelPillBtn" title="تغيير الموديل">
-          <span class="dot-grad"></span>
-          <span id="modelBadge">Gemini 2.5 Flash</span>
-        </button>
-        <span class="chat-title-chip" id="currentChatTitle">محادثة جديدة</span>
+      <span class="section-label">الإعدادات</span>
+      <div class="api-status">
+        <span class="status-dot" id="statusDot"></span>
+        <span id="statusText">متصل وجاهز</span>
       </div>
 
-      <div class="topbar-left">
-        <button type="button" class="icon-pill-btn" id="minimizeEmbedBtn" title="تصغير" style="display:none;">
-          <span class="tool-label">تصغير</span>
-        </button>
-        <a href="index.html" class="icon-pill-btn" title="العودة إلى index.html" style="text-decoration:none;">
-          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>
-          <span class="tool-label">الرئيسية</span>
-        </a>
-        <button type="button" class="icon-pill-btn" id="autoReadBtn" title="قراءة الردود تلقائياً">
-          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/><path d="M19.07 4.93a10 10 0 0 1 0 14.14"/></svg>
-          <span class="tool-label" id="autoReadLabel">تلقائي</span>
-        </button>
-        <button type="button" class="icon-pill-btn" id="exportChatBtn" title="تصدير المحادثة">
-          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
-        </button>
-      </div>
-    </header>
-
-    <div class="messages" id="messagesContainer">
-      <div class="stream-wrap" id="streamWrap">
-        <section class="welcome" id="welcomeScreen">
-          <div class="welcome-badge">
-            <span>✦</span>
-            <span>مساعدك الذكي جاهز</span>
-          </div>
-          <h1 class="welcome-title">أهلاً بك</h1>
-          <p class="welcome-sub">إزاي أقدر أساعدك النهاردة؟</p>
-
-          <div class="prompt-grid">
-            <button type="button" class="prompt-card" data-q="لخّص لي معنى سورة الفاتحة ومقاصدها بإيجاز ومنظم">
-              <span class="prompt-card-text">لخّص لي معنى سورة الفاتحة ومقاصدها بإيجاز</span>
-              <div class="prompt-card-footer">
-                <span class="prompt-tag">تفسير وتدبر</span>
-                <span class="prompt-icon">📖</span>
-              </div>
-            </button>
-
-            <button type="button" class="prompt-card" data-q="اذكر لي أذكار الصباح مرتبة وسهلة القراءة">
-              <span class="prompt-card-text">اذكر لي أذكار الصباح مرتبة وسهلة القراءة</span>
-              <div class="prompt-card-footer">
-                <span class="prompt-tag">أذكار يومية</span>
-                <span class="prompt-icon">🌅</span>
-              </div>
-            </button>
-
-            <button type="button" class="prompt-card" data-q="اشرح لي أحكام النون الساكنة والتنوين بأمثلة بسيطة">
-              <span class="prompt-card-text">اشرح لي أحكام النون الساكنة والتنوين بأمثلة</span>
-              <div class="prompt-card-footer">
-                <span class="prompt-tag">قواعد التجويد</span>
-                <span class="prompt-icon">🎙️</span>
-              </div>
-            </button>
-
-            <button type="button" class="prompt-card" data-q="اعمل لي جدول يومي خفيف لحفظ نصف صفحة قرآن يومياً">
-              <span class="prompt-card-text">جدول يومي خفيف لحفظ نصف صفحة قرآن</span>
-              <div class="prompt-card-footer">
-                <span class="prompt-tag">خطة حفظ</span>
-                <span class="prompt-icon">✨</span>
-              </div>
-            </button>
-          </div>
-        </section>
-      </div>
-    </div>
-
-    <div class="thinking-row" id="thinkingRow">
-      <div class="avatar assistant">
-        <svg width="18" height="18" viewBox="0 0 24 24" fill="none">
-          <path d="M12 2C12 7.523 16.477 12 22 12C16.477 12 12 16.477 12 22C12 16.477 7.523 12 2 12C7.523 12 12 7.523 12 2Z" fill="url(#gStarLoad)"/>
-          <defs>
-            <linearGradient id="gStarLoad" x1="2" y1="2" x2="22" y2="22" gradientUnits="userSpaceOnUse">
-              <stop stop-color="#4e8df5"/><stop offset="0.5" stop-color="#9b72cb"/><stop offset="1" stop-color="#d96570"/>
-            </linearGradient>
-          </defs>
-        </svg>
-      </div>
-      <div class="thinking-card">
-        <div class="shimmer-bar w1"></div>
-        <div class="shimmer-bar w2"></div>
-      </div>
-    </div>
-
-    <footer class="composer-area">
-      <div class="composer-wrap">
-        <div class="attachments-bar" id="attachmentsBar"></div>
-
-        <input type="file" id="imageInput" accept="image/*" hidden>
-        <input type="file" id="fileInput" accept=".pdf,.txt,.doc,.docx,.json,.csv,.md,audio/*,video/*" hidden>
-
-        <div class="composer-shell">
-          <div class="composer">
-            <textarea class="composer-input" id="chatInput" placeholder="اسأل Gemini..." rows="1"></textarea>
-            <div class="composer-bar">
-              <div class="composer-tools">
-                <button type="button" class="tool-btn" id="imgBtn" title="إرفاق صورة">
-                  <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><rect x="3" y="3" width="18" height="18" rx="3"/><circle cx="8.5" cy="8.5" r="1.5"/><polyline points="21 15 16 10 5 21"/></svg>
-                  <span class="tool-label">صورة</span>
-                </button>
-                <button type="button" class="tool-btn" id="fileBtn" title="إرفاق ملف">
-                  <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><path d="M21.44 11.05l-9.19 9.19a6 6 0 0 1-8.49-8.49l9.19-9.19a4 4 0 0 1 5.66 5.66l-9.2 9.19a2 2 0 0 1-2.83-2.83l8.49-8.48"/></svg>
-                  <span class="tool-label">ملف</span>
-                </button>
-                <button type="button" class="tool-btn" id="micBtn" title="تسجيل صوتي">
-                  <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><path d="M12 1a3 3 0 0 0-3 3v8a3 3 0 0 0 6 0V4a3 3 0 0 0-3-3z"/><path d="M19 10v2a7 7 0 0 1-14 0v-2"/><line x1="12" y1="19" x2="12" y2="23"/><line x1="8" y1="23" x2="16" y2="23"/></svg>
-                  <span class="tool-label">صوت</span>
-                </button>
-              </div>
-              <button type="button" class="send-btn" id="sendBtn" disabled title="إرسال">
-                <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><line x1="22" y1="2" x2="11" y2="13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/></svg>
-              </button>
-            </div>
-          </div>
-        </div>
-        <div class="composer-hint">تم الانشاء بواسطة Mohamed saber</div>
-      </div>
-    </footer>
-  </main>
-
-  <!-- Settings Modal -->
-  <div class="modal-backdrop" id="settingsModal">
-    <div class="modal">
-      <div class="modal-head">
-        <span class="modal-title">إعدادات Gemini</span>
-        <button type="button" class="mini-icon-btn" id="closeSettingsBtn" style="width:32px;height:32px;">✕</button>
-      </div>
-
-      <div class="field">
-        <label for="modelSelect">اختيار الموديل</label>
-        <select id="modelSelect">
+      <div class="input-group">
+        <label class="input-label">الموديل</label>
+        <select class="input-field" id="modelSelect">
           <option value="gemini-2.5-flash">Gemini 2.5 Flash</option>
           <option value="gemini-3.1-flash-lite">Gemini 3.1 Flash Lite</option>
           <option value="gemini-3.6-flash">Gemini 3.6 Flash</option>
         </select>
       </div>
 
-      <div class="field">
-        <label for="systemPromptInput">تعليمات النظام (System Prompt)</label>
-        <textarea id="systemPromptInput" placeholder="مثلاً: أجب بأسلوب مبسط ومنظم مع ذكر الشواهد إن وجدت..."></textarea>
+      <div class="input-group">
+        <label class="input-label">تعليمات النظام</label>
+        <textarea class="input-field" id="systemPromptInput" placeholder="اكتب تعليمات إضافية للمساعد..."></textarea>
       </div>
 
-      <div class="modal-actions">
-        <button type="button" class="btn-primary" id="saveSettingsBtn">حفظ الإعدادات</button>
-        <button type="button" class="btn-danger" id="clearChatBtn">مسح المحادثة</button>
+      <button type="button" class="btn" id="saveSettingsBtn">حفظ الإعدادات</button>
+      <button type="button" class="btn" id="clearChatBtn">مسح المحادثة الحالية</button>
+    </div>
+  </aside>
+
+  <main class="main">
+    <div class="chat-header">
+      <div class="chat-header-title">
+        <span id="currentChatTitle">محادثة جديدة</span>
+        <span class="model-badge" id="modelBadge">Gemini 2.5 Flash</span>
+      </div>
+      <div class="header-actions">
+        <a href="index.html" class="icon-btn" title="الصفحة الرئيسية" aria-label="الصفحة الرئيسية">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M3 10.5L12 3l9 7.5"/>
+            <path d="M5 9.5V20a1 1 0 0 0 1 1h4v-6h4v6h4a1 1 0 0 0 1-1V9.5"/>
+          </svg>
+        </a>
+        <button type="button" class="icon-btn" id="autoReadBtn" title="قراءة تلقائية للردود">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/>
+            <path d="M15.54 8.46a5 5 0 0 1 0 7.07"/>
+            <path d="M19.07 4.93a10 10 0 0 1 0 14.14"/>
+          </svg>
+          <span id="autoReadLabel">تلقائي: إيقاف</span>
+        </button>
+        <button type="button" class="icon-btn" id="settingsToggle" title="القائمة والإعدادات" aria-label="القائمة والإعدادات">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <line x1="3" y1="6" x2="21" y2="6"/>
+            <line x1="3" y1="12" x2="21" y2="12"/>
+            <line x1="3" y1="18" x2="21" y2="18"/>
+          </svg>
+        </button>
       </div>
     </div>
-  </div>
+
+    <div class="messages-container" id="messagesContainer">
+      <div class="welcome-screen" id="welcomeScreen">
+        <div class="welcome-icon">✨</div>
+        <h1 class="welcome-title">كيف أساعدك اليوم؟</h1>
+        <p class="welcome-subtitle">
+          اسأل عن القرآن الكريم والتفسير والأذكار، أو أرفق صورة أو ملفاً أو سجّل صوتك مباشرة.
+        </p>
+        <div class="quick-prompts">
+          <button type="button" class="quick-chip" data-q="لخّص لي معنى سورة الفاتحة باختصار">معنى سورة الفاتحة</button>
+          <button type="button" class="quick-chip" data-q="اذكر لي أذكار الصباح المختصرة">أذكار الصباح</button>
+          <button type="button" class="quick-chip" data-q="اشرح لي قاعدة من قواعد التجويد بوضوح">قاعدة تجويد</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="typing-indicator" id="typingIndicator">
+      <div class="message-avatar assistant">م</div>
+      <div class="typing-dots"><span></span><span></span><span></span></div>
+    </div>
+
+    <div class="input-area">
+      <div class="attachments-bar" id="attachmentsBar"></div>
+
+      <input type="file" id="imageInput" accept="image/*" hidden>
+      <input type="file" id="fileInput" accept=".pdf,.txt,.doc,.docx,.json,.csv,.md,audio/*,video/*" hidden>
+
+      <div class="input-wrapper">
+        <button type="button" class="tool-btn" id="imgBtn" title="إرفاق صورة" aria-label="إرفاق صورة">
+          <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+            <rect x="3" y="3" width="18" height="18" rx="3" ry="3"/>
+            <circle cx="8.5" cy="8.5" r="1.5"/>
+            <polyline points="21 15 16 10 5 21"/>
+          </svg>
+        </button>
+
+        <button type="button" class="tool-btn" id="fileBtn" title="إرفاق ملف أو صوت" aria-label="إرفاق ملف">
+          <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M21.44 11.05l-9.19 9.19a6 6 0 0 1-8.49-8.49l9.19-9.19a4 4 0 0 1 5.66 5.66l-9.2 9.19a2 2 0 0 1-2.83-2.83l8.49-8.48"/>
+          </svg>
+        </button>
+
+        <button type="button" class="tool-btn" id="micBtn" title="تسجيل صوت" aria-label="تسجيل صوت">
+          <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M12 1a3 3 0 0 0-3 3v8a3 3 0 0 0 6 0V4a3 3 0 0 0-3-3z"/>
+            <path d="M19 10v2a7 7 0 0 1-14 0v-2"/>
+            <line x1="12" y1="19" x2="12" y2="23"/>
+            <line x1="8" y1="23" x2="16" y2="23"/>
+          </svg>
+        </button>
+
+        <textarea class="chat-input" id="chatInput" placeholder="اكتب رسالتك..." rows="1"></textarea>
+
+        <button type="button" class="send-btn" id="sendBtn" disabled title="إرسال">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <line x1="22" y1="2" x2="11" y2="13"></line>
+            <polygon points="22 2 15 22 11 13 2 9 22 2"></polygon>
+          </svg>
+        </button>
+      </div>
+      <div class="input-hint">تم الإنشاء بواسطة Mohamed Saber</div>
+    </div>
+  </main>
 
   <script>
     const WORKER_URL = "https://a.kareeme.workers.dev";
     const STORAGE_KEY = "qai_saved_chats_v1";
+
+    const SVG_ICONS = {
+      edit: `<svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9"/><path d="M16.5 3.5a2.12 2.12 0 1 1 3 3L7 19l-4 1 1-4Z"/></svg>`,
+      trash: `<svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6h18"/><path d="M8 6V4h8v2"/><path d="M19 6l-1 14H6L5 6"/><path d="M10 11v6"/><path d="M14 11v6"/></svg>`
+    };
 
     const state = {
       systemPrompt: localStorage.getItem("qai_system_prompt") || "",
@@ -1465,7 +716,6 @@
       autoRead: localStorage.getItem("qai_auto_read") === "1",
       conversations: loadConversations(),
       activeChatId: null,
-      searchQuery: "",
       image: null,
       file: null,
       audio: null,
@@ -1474,27 +724,24 @@
     };
 
     const el = {
-      sidebar: document.getElementById("sidebar"),
-      drawerBackdrop: document.getElementById("drawerBackdrop"),
-      menuBtn: document.getElementById("menuBtn"),
-      closeSidebarBtn: document.getElementById("closeSidebarBtn"),
-      newChatBtn: document.getElementById("newChatBtn"),
-      historySearch: document.getElementById("historySearch"),
-      historyList: document.getElementById("historyList"),
-      chatCount: document.getElementById("chatCount"),
+      backdrop: document.getElementById("backdrop"),
+      systemPromptInput: document.getElementById("systemPromptInput"),
+      modelSelect: document.getElementById("modelSelect"),
+      modelBadge: document.getElementById("modelBadge"),
       statusDot: document.getElementById("statusDot"),
       statusText: document.getElementById("statusText"),
-      activeModelShort: document.getElementById("activeModelShort"),
-      modelPillBtn: document.getElementById("modelPillBtn"),
-      modelBadge: document.getElementById("modelBadge"),
+      saveSettingsBtn: document.getElementById("saveSettingsBtn"),
+      clearChatBtn: document.getElementById("clearChatBtn"),
+      newChatBtn: document.getElementById("newChatBtn"),
+      historyList: document.getElementById("historyList"),
       currentChatTitle: document.getElementById("currentChatTitle"),
+      sidebar: document.getElementById("sidebar"),
+      settingsToggle: document.getElementById("settingsToggle"),
       autoReadBtn: document.getElementById("autoReadBtn"),
       autoReadLabel: document.getElementById("autoReadLabel"),
-      exportChatBtn: document.getElementById("exportChatBtn"),
       messagesContainer: document.getElementById("messagesContainer"),
-      streamWrap: document.getElementById("streamWrap"),
       welcomeScreen: document.getElementById("welcomeScreen"),
-      thinkingRow: document.getElementById("thinkingRow"),
+      typingIndicator: document.getElementById("typingIndicator"),
       attachmentsBar: document.getElementById("attachmentsBar"),
       imageInput: document.getElementById("imageInput"),
       fileInput: document.getElementById("fileInput"),
@@ -1502,14 +749,7 @@
       fileBtn: document.getElementById("fileBtn"),
       micBtn: document.getElementById("micBtn"),
       chatInput: document.getElementById("chatInput"),
-      sendBtn: document.getElementById("sendBtn"),
-      settingsModal: document.getElementById("settingsModal"),
-      openSettingsBtn: document.getElementById("openSettingsBtn"),
-      closeSettingsBtn: document.getElementById("closeSettingsBtn"),
-      modelSelect: document.getElementById("modelSelect"),
-      systemPromptInput: document.getElementById("systemPromptInput"),
-      saveSettingsBtn: document.getElementById("saveSettingsBtn"),
-      clearChatBtn: document.getElementById("clearChatBtn")
+      sendBtn: document.getElementById("sendBtn")
     };
 
     let mediaRecorder = null;
@@ -1526,9 +766,7 @@
       try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state.conversations)); } catch (_) {}
     }
 
-    function getActiveChat() {
-      return state.conversations.find((c) => c.id === state.activeChatId) || null;
-    }
+    function getActiveChat() { return state.conversations.find((c) => c.id === state.activeChatId) || null; }
 
     function makeTitle(text) {
       const cleaned = (text || "").replace(/[؟?!.,،:؛"']/g, " ").replace(/\s+/g, " ").trim();
@@ -1537,64 +775,22 @@
 
     function setSidebar(open) {
       el.sidebar.classList.toggle("open", open);
-      el.drawerBackdrop.classList.toggle("show", open);
+      el.backdrop.classList.toggle("show", open);
     }
 
-    function updateModelUI() {
-      const opt = el.modelSelect.options[el.modelSelect.selectedIndex];
-      const full = opt ? opt.text : state.model;
-      el.modelBadge.textContent = full;
-      el.activeModelShort.textContent = full.replace("Gemini ", "");
-    }
-
-    function updateAutoReadUI() {
+    function updateAutoReadLabel() {
+      el.autoReadLabel.textContent = state.autoRead ? "تلقائي: تشغيل" : "تلقائي: إيقاف";
       el.autoReadBtn.classList.toggle("active", state.autoRead);
-      el.autoReadLabel.textContent = state.autoRead ? "تلقائي: شغال" : "تلقائي";
-    }
-
-    function escapeHtml(str) {
-      return String(str)
-        .replace(/&/g, "&amp;")
-        .replace(/</g, "&lt;")
-        .replace(/>/g, "&gt;");
-    }
-
-    function formatRichText(raw) {
-      if (!raw) return "";
-      const codeBlocks = [];
-      let text = String(raw).replace(/```(\w*)\n?([\s\S]*?)```/g, (_, lang, code) => {
-        const id = codeBlocks.length;
-        codeBlocks.push({ lang: lang || "code", code: code.trimEnd() });
-        return `@@CODEBLOCK_${id}@@`;
-      });
-
-      text = escapeHtml(text)
-        .replace(/\*\*(.+?)\*\*/g, "<strong>$1</strong>")
-        .replace(/`([^`]+)`/g, "<code>$1</code>");
-
-      const paragraphs = text.split(/\n{2,}/).map((p) => `<p>${p.replace(/\n/g, "<br>")}</p>`).join("");
-      return paragraphs.replace(/@@CODEBLOCK_(\d+)@@/g, (_, i) => {
-        const b = codeBlocks[Number(i)];
-        return `<div class="code-card"><div class="code-card-head"><span>${escapeHtml(b.lang)}</span><button type="button" class="code-copy-btn" data-code="${encodeURIComponent(b.code)}">نسخ الكود</button></div><pre><code>${escapeHtml(b.code)}</code></pre></div>`;
-      });
-    }
-
-    function starSvg(size = 18) {
-      return `<svg width="${size}" height="${size}" viewBox="0 0 24 24" fill="none"><path d="M12 2C12 7.523 16.477 12 22 12C16.477 12 12 16.477 12 22C12 16.477 7.523 12 2 12C7.523 12 12 7.523 12 2Z" fill="#9b72cb"/></svg>`;
     }
 
     function renderHistory() {
       el.historyList.innerHTML = "";
-      const q = state.searchQuery.trim().toLowerCase();
-      const filtered = state.conversations.filter((c) => !q || (c.title || "").toLowerCase().includes(q));
-      el.chatCount.textContent = String(state.conversations.length);
-
-      if (!filtered.length) {
-        el.historyList.innerHTML = `<div class="history-empty">${q ? "لا توجد نتائج مطابقة" : "لا توجد محادثات محفوظة بعد"}</div>`;
+      if (!state.conversations.length) {
+        el.historyList.innerHTML = '<div class="history-empty">لا توجد محادثات محفوظة بعد.</div>';
         return;
       }
 
-      filtered.forEach((chat) => {
+      state.conversations.forEach((chat) => {
         const item = document.createElement("div");
         item.className = "history-item" + (chat.id === state.activeChatId ? " active" : "");
         item.onclick = () => {
@@ -1606,17 +802,18 @@
         };
 
         const title = document.createElement("span");
-        title.className = "history-item-title";
-        title.innerHTML = `<span style="opacity:.65;font-size:12px;">💬</span><span>${escapeHtml(chat.title)}</span>`;
+        title.className = "history-title";
+        title.textContent = chat.title;
 
         const actions = document.createElement("div");
         actions.className = "history-actions";
 
         const rename = document.createElement("button");
         rename.type = "button";
-        rename.className = "mini-icon-btn";
+        rename.className = "history-mini-btn edit";
         rename.title = "إعادة تسمية";
-        rename.textContent = "✎";
+        rename.setAttribute("aria-label", "إعادة تسمية");
+        rename.innerHTML = SVG_ICONS.edit;
         rename.onclick = (e) => {
           e.stopPropagation();
           const next = prompt("اسم المحادثة الجديد:", chat.title);
@@ -1630,9 +827,10 @@
 
         const del = document.createElement("button");
         del.type = "button";
-        del.className = "mini-icon-btn del";
+        del.className = "history-mini-btn del";
         del.title = "حذف";
-        del.textContent = "✕";
+        del.setAttribute("aria-label", "حذف");
+        del.innerHTML = SVG_ICONS.trash;
         del.onclick = (e) => {
           e.stopPropagation();
           state.conversations = state.conversations.filter((c) => c.id !== chat.id);
@@ -1650,10 +848,10 @@
     }
 
     function renderMessages() {
-      el.streamWrap.innerHTML = "";
+      el.messagesContainer.innerHTML = "";
       const chat = getActiveChat();
       if (!chat || !chat.messages.length) {
-        el.streamWrap.appendChild(el.welcomeScreen);
+        el.messagesContainer.appendChild(el.welcomeScreen);
         el.welcomeScreen.style.display = "flex";
         return;
       }
@@ -1662,105 +860,159 @@
     }
 
     function speakText(text, btn) {
-      if (!("speechSynthesis" in window)) {
-        showToast("المتصفح لا يدعم القراءة الصوتية", "warning");
-        return;
-      }
+      if (!("speechSynthesis" in window)) { showToast("المتصفح لا يدعم قراءة الصوت", "warning"); return; }
       if (window.speechSynthesis.speaking) {
         window.speechSynthesis.cancel();
-        document.querySelectorAll(".msg-action.speaking").forEach((b) => {
-          b.classList.remove("speaking");
-          b.textContent = "🔊 استماع";
-        });
+        document.querySelectorAll(".message-action-btn.speaking").forEach((b) => { b.classList.remove("speaking"); b.textContent = "استماع"; });
         return;
       }
       const utter = new SpeechSynthesisUtterance(text);
       utter.lang = "ar-EG";
-      if (btn) { btn.classList.add("speaking"); btn.textContent = "⏹ إيقاف"; }
-      utter.onend = () => { if (btn) { btn.classList.remove("speaking"); btn.textContent = "🔊 استماع"; } };
-      utter.onerror = () => { if (btn) { btn.classList.remove("speaking"); btn.textContent = "🔊 استماع"; } };
+      if (btn) { btn.classList.add("speaking"); btn.textContent = "إيقاف"; }
+      utter.onend = () => { if (btn) { btn.classList.remove("speaking"); btn.textContent = "استماع"; } };
+      utter.onerror = () => { if (btn) { btn.classList.remove("speaking"); btn.textContent = "استماع"; } };
       window.speechSynthesis.speak(utter);
     }
 
     function appendMessageDom(role, text, media = {}, timeStr = "") {
-      if (el.welcomeScreen.parentNode === el.streamWrap) el.welcomeScreen.style.display = "none";
+      if (el.welcomeScreen.parentNode === el.messagesContainer) el.welcomeScreen.style.display = "none";
 
       const row = document.createElement("div");
-      row.className = "msg-row " + role;
+      row.className = "message " + role;
 
       const avatar = document.createElement("div");
-      avatar.className = "avatar " + role;
-      avatar.innerHTML = role === "user" ? "أ" : starSvg(18);
+      avatar.className = "message-avatar " + role;
+      avatar.textContent = role === "user" ? "أ" : "م";
 
-      const bubble = document.createElement("div");
-      bubble.className = "bubble";
+      const content = document.createElement("div");
+      content.className = "message-content";
 
-      if (role === "assistant") {
-        const header = document.createElement("div");
-        header.className = "msg-header";
-        header.innerHTML = `<span class="msg-author">Gemini</span><span>•</span><span>${timeStr || ""}</span>`;
-        bubble.appendChild(header);
-      }
+      const header = document.createElement("div");
+      header.className = "message-header";
+      header.innerHTML = `<span class="message-author">${role === "user" ? "أنت" : "المساعد"}</span><span class="message-time">${timeStr || ""}</span>`;
 
       const body = document.createElement("div");
-      body.className = "msg-text";
-      if (role === "assistant") {
-        body.innerHTML = formatRichText(text);
-        body.querySelectorAll(".code-copy-btn").forEach((btn) => {
-          btn.onclick = () => navigator.clipboard.writeText(decodeURIComponent(btn.dataset.code || ""))
-            .then(() => showToast("تم نسخ الكود", "success"));
-        });
-      } else {
-        body.textContent = text || "";
-      }
-      bubble.appendChild(body);
+      body.className = "message-text";
+      body.textContent = text || "";
+
+      content.append(header, body);
 
       if (media.imageUrl || media.fileName || media.audioUrl) {
         const box = document.createElement("div");
-        box.className = "msg-media";
-        if (media.imageUrl) {
-          const img = document.createElement("img");
-          img.src = media.imageUrl;
-          box.appendChild(img);
-        }
-        if (media.fileName) {
-          const fc = document.createElement("div");
-          fc.className = "file-card";
-          fc.textContent = "📎 " + media.fileName;
-          box.appendChild(fc);
-        }
-        if (media.audioUrl) {
-          const au = document.createElement("audio");
-          au.controls = true;
-          au.src = media.audioUrl;
-          box.appendChild(au);
-        }
-        bubble.appendChild(box);
+        box.className = "message-media";
+        if (media.imageUrl) { const img = document.createElement("img"); img.src = media.imageUrl; box.appendChild(img); }
+        if (media.fileName) { const pill = document.createElement("div"); pill.className = "file-pill"; pill.textContent = "📎 " + media.fileName; box.appendChild(pill); }
+        if (media.audioUrl) { const au = document.createElement("audio"); au.controls = true; au.src = media.audioUrl; box.appendChild(au); }
+        content.appendChild(box);
       }
 
       if (role === "assistant" && text) {
         const actions = document.createElement("div");
-        actions.className = "msg-actions";
+        actions.className = "message-actions";
 
         const copyBtn = document.createElement("button");
         copyBtn.type = "button";
-        copyBtn.className = "msg-action";
-        copyBtn.textContent = "📋 نسخ";
-        copyBtn.onclick = () => navigator.clipboard.writeText(text).then(() => showToast("تم نسخ الرد", "success"));
+        copyBtn.className = "message-action-btn";
+        copyBtn.textContent = "نسخ";
+        copyBtn.onclick = () => navigator.clipboard.writeText(text).then(() => showToast("تم النسخ", "success"));
 
         const listenBtn = document.createElement("button");
         listenBtn.type = "button";
-        listenBtn.className = "msg-action";
-        listenBtn.textContent = "🔊 استماع";
+        listenBtn.className = "message-action-btn";
+        listenBtn.textContent = "استماع";
         listenBtn.onclick = () => speakText(text, listenBtn);
 
         actions.append(copyBtn, listenBtn);
-        bubble.appendChild(actions);
+        content.appendChild(actions);
       }
 
-      row.append(avatar, bubble);
-      el.streamWrap.appendChild(row);
+      row.append(avatar, content);
+      el.messagesContainer.appendChild(row);
       el.messagesContainer.scrollTop = el.messagesContainer.scrollHeight;
+    }
+
+    function init() {
+      el.systemPromptInput.value = state.systemPrompt;
+      el.modelSelect.value = state.model;
+      el.modelBadge.textContent = el.modelSelect.options[el.modelSelect.selectedIndex].text;
+      updateAutoReadLabel();
+
+      if (state.conversations.length) {
+        state.activeChatId = state.conversations[0].id;
+        el.currentChatTitle.textContent = state.conversations[0].title;
+      }
+
+      renderHistory();
+      renderMessages();
+
+      el.settingsToggle.onclick = () => setSidebar(!el.sidebar.classList.contains("open"));
+      el.backdrop.onclick = () => setSidebar(false);
+
+      el.autoReadBtn.onclick = () => {
+        state.autoRead = !state.autoRead;
+        localStorage.setItem("qai_auto_read", state.autoRead ? "1" : "0");
+        updateAutoReadLabel();
+        showToast(state.autoRead ? "تم تفعيل القراءة التلقائية" : "تم إيقاف القراءة التلقائية", "success");
+      };
+
+      document.querySelectorAll(".quick-chip").forEach((btn) => {
+        btn.onclick = () => { el.chatInput.value = btn.dataset.q || ""; updateSendState(); sendMessage(); };
+      });
+
+      el.newChatBtn.onclick = () => { state.activeChatId = null; el.currentChatTitle.textContent = "محادثة جديدة"; renderHistory(); renderMessages(); setSidebar(false); };
+      el.modelSelect.onchange = () => { el.modelBadge.textContent = el.modelSelect.options[el.modelSelect.selectedIndex].text; };
+
+      el.saveSettingsBtn.onclick = () => {
+        state.systemPrompt = el.systemPromptInput.value.trim();
+        state.model = el.modelSelect.value;
+        localStorage.setItem("qai_system_prompt", state.systemPrompt);
+        localStorage.setItem("qai_model", state.model);
+        showToast("تم حفظ الإعدادات", "success");
+      };
+
+      el.clearChatBtn.onclick = () => {
+        const chat = getActiveChat();
+        if (!chat) return;
+        chat.messages = [];
+        saveConversations();
+        renderMessages();
+        showToast("تم مسح المحادثة الحالية", "success");
+      };
+
+      el.imgBtn.onclick = () => el.imageInput.click();
+      el.fileBtn.onclick = () => el.fileInput.click();
+
+      el.imageInput.onchange = (e) => {
+        const f = e.target.files?.[0];
+        if (!f) return;
+        const r = new FileReader();
+        r.onload = () => { state.image = { name: f.name, mimeType: f.type, base64: r.result.split(",")[1], dataUrl: r.result }; renderAttachments(); updateSendState(); };
+        r.readAsDataURL(f);
+        e.target.value = "";
+      };
+
+      el.fileInput.onchange = (e) => {
+        const f = e.target.files?.[0];
+        if (!f) return;
+        const r = new FileReader();
+        r.onload = () => { state.file = { name: f.name, mimeType: f.type || "application/octet-stream", base64: String(r.result).split(",")[1] }; renderAttachments(); updateSendState(); };
+        r.readAsDataURL(f);
+        e.target.value = "";
+      };
+
+      el.micBtn.onclick = toggleRecording;
+
+      el.chatInput.addEventListener("input", () => {
+        el.chatInput.style.height = "auto";
+        el.chatInput.style.height = Math.min(el.chatInput.scrollHeight, 180) + "px";
+        updateSendState();
+      });
+
+      el.chatInput.addEventListener("keydown", (e) => {
+        if (e.key === "Enter" && !e.shiftKey) { e.preventDefault(); sendMessage(); }
+      });
+
+      el.sendBtn.onclick = sendMessage;
     }
 
     function updateSendState() {
@@ -1772,18 +1024,16 @@
       el.attachmentsBar.innerHTML = "";
       const addChip = (label, onRemove) => {
         const chip = document.createElement("span");
-        chip.className = "att-chip";
+        chip.className = "attach-chip";
         chip.textContent = label + " ";
         const x = document.createElement("button");
-        x.type = "button";
-        x.textContent = "×";
-        x.onclick = onRemove;
+        x.type = "button"; x.textContent = "×"; x.onclick = onRemove;
         chip.appendChild(x);
         el.attachmentsBar.appendChild(chip);
       };
-      if (state.image) addChip("🖼️ " + state.image.name, () => { state.image = null; renderAttachments(); updateSendState(); });
-      if (state.file) addChip("📎 " + state.file.name, () => { state.file = null; renderAttachments(); updateSendState(); });
-      if (state.audio) addChip("🎙️ تسجيل صوتي جاهز", () => { state.audio = null; renderAttachments(); updateSendState(); });
+      if (state.image) addChip("صورة: " + state.image.name, () => { state.image = null; renderAttachments(); updateSendState(); });
+      if (state.file) addChip("ملف: " + state.file.name, () => { state.file = null; renderAttachments(); updateSendState(); });
+      if (state.audio) addChip("تسجيل صوتي جاهز", () => { state.audio = null; renderAttachments(); updateSendState(); });
     }
 
     async function toggleRecording() {
@@ -1797,11 +1047,7 @@
             const blob = new Blob(audioChunks, { type: mediaRecorder.mimeType || "audio/webm" });
             const url = URL.createObjectURL(blob);
             const reader = new FileReader();
-            reader.onload = () => {
-              state.audio = { mimeType: blob.type, base64: reader.result.split(",")[1], blobUrl: url };
-              renderAttachments();
-              updateSendState();
-            };
+            reader.onload = () => { state.audio = { mimeType: blob.type, base64: reader.result.split(",")[1], blobUrl: url }; renderAttachments(); updateSendState(); };
             reader.readAsDataURL(blob);
             stream.getTracks().forEach((t) => t.stop());
           };
@@ -1810,9 +1056,7 @@
           el.micBtn.classList.add("recording");
           el.statusDot.className = "status-dot busy";
           el.statusText.textContent = "جاري التسجيل...";
-        } catch (_) {
-          showToast("تعذر الوصول للميكروفون", "error");
-        }
+        } catch (_) { showToast("تعذر الوصول للميكروفون", "error"); }
       } else {
         mediaRecorder.stop();
         state.isRecording = false;
@@ -1835,11 +1079,7 @@
       }
 
       const timeStr = new Date().toLocaleTimeString("ar-EG", { hour: "2-digit", minute: "2-digit" });
-      const mediaSnap = {
-        imageUrl: state.image?.dataUrl,
-        fileName: state.file?.name,
-        audioUrl: state.audio?.blobUrl
-      };
+      const mediaSnap = { imageUrl: state.image?.dataUrl, fileName: state.file?.name, audioUrl: state.audio?.blobUrl };
       const displayText = prompt || (state.image ? "أرسل صورة" : state.file ? "أرسل ملفاً" : "أرسل تسجيلاً صوتياً");
 
       chat.messages.push({ role: "user", text: displayText, media: mediaSnap, time: timeStr });
@@ -1848,38 +1088,28 @@
       appendMessageDom("user", displayText, mediaSnap, timeStr);
 
       const payload = {
-        prompt,
-        model: state.model,
-        systemPrompt: state.systemPrompt,
+        prompt, model: state.model, systemPrompt: state.systemPrompt,
         image: state.image ? { base64: state.image.base64, mimeType: state.image.mimeType } : null,
         file: state.file ? { name: state.file.name, base64: state.file.base64, mimeType: state.file.mimeType } : null,
         audio: state.audio ? { base64: state.audio.base64, mimeType: state.audio.mimeType } : null
       };
 
-      el.chatInput.value = "";
-      el.chatInput.style.height = "auto";
-      state.image = null;
-      state.file = null;
-      state.audio = null;
-      renderAttachments();
-      updateSendState();
+      el.chatInput.value = ""; el.chatInput.style.height = "auto";
+      state.image = null; state.file = null; state.audio = null;
+      renderAttachments(); updateSendState();
 
       state.isLoading = true;
-      el.thinkingRow.classList.add("active");
+      el.typingIndicator.classList.add("active");
       el.statusDot.className = "status-dot busy";
-      el.statusText.textContent = "جاري التفكير...";
+      el.statusText.textContent = "جاري الرد...";
 
       try {
-        const res = await fetch(WORKER_URL, {
-          method: "POST",
-          headers: { "Content-Type": "application/json" },
-          body: JSON.stringify(payload)
-        });
+        const res = await fetch(WORKER_URL, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(payload) });
         const data = await res.json();
         const reply = data.reply || data.response || "لم يصل رد نصي.";
         const replyTime = new Date().toLocaleTimeString("ar-EG", { hour: "2-digit", minute: "2-digit" });
 
-        el.thinkingRow.classList.remove("active");
+        el.typingIndicator.classList.remove("active");
         chat.messages.push({ role: "assistant", text: reply, time: replyTime });
         saveConversations();
         appendMessageDom("assistant", reply, {}, replyTime);
@@ -1888,7 +1118,7 @@
         if (state.autoRead) speakText(reply);
       } catch (err) {
         const errMsg = "تعذر الاتصال: " + (err.message || "خطأ");
-        el.thinkingRow.classList.remove("active");
+        el.typingIndicator.classList.remove("active");
         chat.messages.push({ role: "assistant", text: errMsg, time: timeStr });
         saveConversations();
         appendMessageDom("assistant", errMsg, {}, timeStr);
@@ -1900,21 +1130,6 @@
       }
     }
 
-    function exportCurrentChat() {
-      const chat = getActiveChat();
-      if (!chat || !chat.messages.length) {
-        showToast("لا توجد رسائل لتصديرها", "warning");
-        return;
-      }
-      const lines = chat.messages.map((m) => `[${m.time || ""}] ${m.role === "user" ? "أنت" : "Gemini"}:\n${m.text}\n`);
-      const blob = new Blob([lines.join("\n---\n\n")], { type: "text/plain;charset=utf-8" });
-      const a = document.createElement("a");
-      a.href = URL.createObjectURL(blob);
-      a.download = `${chat.title || "chat"}.txt`;
-      a.click();
-      showToast("تم تصدير المحادثة", "success");
-    }
-
     function showToast(msg, type = "error") {
       document.querySelectorAll(".toast").forEach((t) => t.remove());
       const t = document.createElement("div");
@@ -1924,170 +1139,7 @@
       setTimeout(() => t.remove(), 3000);
     }
 
-    function init() {
-      el.modelSelect.value = state.model;
-      el.systemPromptInput.value = state.systemPrompt;
-      updateModelUI();
-      updateAutoReadUI();
-
-      if (state.conversations.length) {
-        state.activeChatId = state.conversations[0].id;
-        el.currentChatTitle.textContent = state.conversations[0].title;
-      }
-
-      renderHistory();
-      renderMessages();
-
-      el.menuBtn.onclick = () => setSidebar(!el.sidebar.classList.contains("open"));
-      el.closeSidebarBtn.onclick = () => setSidebar(false);
-      el.drawerBackdrop.onclick = () => setSidebar(false);
-
-      el.openSettingsBtn.onclick = () => el.settingsModal.classList.add("open");
-      el.modelPillBtn.onclick = () => el.settingsModal.classList.add("open");
-      el.closeSettingsBtn.onclick = () => el.settingsModal.classList.remove("open");
-      el.settingsModal.onclick = (e) => { if (e.target === el.settingsModal) el.settingsModal.classList.remove("open"); };
-
-      el.saveSettingsBtn.onclick = () => {
-        state.model = el.modelSelect.value;
-        state.systemPrompt = el.systemPromptInput.value.trim();
-        localStorage.setItem("qai_model", state.model);
-        localStorage.setItem("qai_system_prompt", state.systemPrompt);
-        updateModelUI();
-        el.settingsModal.classList.remove("open");
-        showToast("تم حفظ الإعدادات", "success");
-      };
-
-      el.clearChatBtn.onclick = () => {
-        const chat = getActiveChat();
-        if (!chat) return;
-        chat.messages = [];
-        saveConversations();
-        renderMessages();
-        el.settingsModal.classList.remove("open");
-        showToast("تم مسح المحادثة الحالية", "success");
-      };
-
-      el.newChatBtn.onclick = () => {
-        state.activeChatId = null;
-        el.currentChatTitle.textContent = "محادثة جديدة";
-        renderHistory();
-        renderMessages();
-        setSidebar(false);
-      };
-
-      el.historySearch.oninput = (e) => {
-        state.searchQuery = e.target.value;
-        renderHistory();
-      };
-
-      el.autoReadBtn.onclick = () => {
-        state.autoRead = !state.autoRead;
-        localStorage.setItem("qai_auto_read", state.autoRead ? "1" : "0");
-        updateAutoReadUI();
-        showToast(state.autoRead ? "تم تفعيل القراءة التلقائية" : "تم إيقاف القراءة التلقائية", "success");
-      };
-
-      el.exportChatBtn.onclick = exportCurrentChat;
-
-      document.querySelectorAll(".prompt-card").forEach((card) => {
-        card.onclick = () => {
-          el.chatInput.value = card.dataset.q || "";
-          updateSendState();
-          sendMessage();
-        };
-      });
-
-      el.imgBtn.onclick = () => el.imageInput.click();
-      el.fileBtn.onclick = () => el.fileInput.click();
-
-      el.imageInput.onchange = (e) => {
-        const f = e.target.files?.[0];
-        if (!f) return;
-        const r = new FileReader();
-        r.onload = () => {
-          state.image = { name: f.name, mimeType: f.type, base64: r.result.split(",")[1], dataUrl: r.result };
-          renderAttachments();
-          updateSendState();
-        };
-        r.readAsDataURL(f);
-        e.target.value = "";
-      };
-
-      el.fileInput.onchange = (e) => {
-        const f = e.target.files?.[0];
-        if (!f) return;
-        const r = new FileReader();
-        r.onload = () => {
-          state.file = { name: f.name, mimeType: f.type || "application/octet-stream", base64: String(r.result).split(",")[1] };
-          renderAttachments();
-          updateSendState();
-        };
-        r.readAsDataURL(f);
-        e.target.value = "";
-      };
-
-      el.micBtn.onclick = toggleRecording;
-
-      el.chatInput.addEventListener("input", () => {
-        el.chatInput.style.height = "auto";
-        el.chatInput.style.height = Math.min(el.chatInput.scrollHeight, 180) + "px";
-        updateSendState();
-      });
-
-      el.chatInput.addEventListener("keydown", (e) => {
-        if (e.key === "Enter" && !e.shiftKey) {
-          e.preventDefault();
-          sendMessage();
-        }
-      });
-
-      el.sendBtn.onclick = sendMessage;
-    }
-
-    
-    window.GeminiAI = {
-      openChat: function(promptText) {
-        if (promptText) {
-          el.chatInput.value = promptText;
-          el.chatInput.dispatchEvent(new Event("input"));
-          updateSendState();
-        }
-        el.chatInput.focus();
-      },
-      newChat: function() {
-        el.newChatBtn.click();
-      },
-      getActiveChatId: function() {
-        return state.activeChatId;
-      }
-    };
-
     init();
-    
-    (function setupEmbedBridge() {
-      const isEmbedded = window.parent && window.parent !== window;
-      const launcherBtn = document.getElementById("qaiLauncherBtn");
-      const minBtn = document.getElementById("minimizeEmbedBtn");
-      if (!isEmbedded) return;
-
-      document.body.classList.add("qai-compact");
-      if (minBtn) minBtn.style.display = "inline-flex";
-      window.parent.postMessage({ type: "QAI_TOGGLE", open: false }, "*");
-
-      function setCompact(compact) {
-        document.body.classList.toggle("qai-compact", compact);
-        window.parent.postMessage({ type: "QAI_TOGGLE", open: !compact }, "*");
-      }
-
-      if (launcherBtn) launcherBtn.onclick = () => setCompact(false);
-      if (minBtn) minBtn.onclick = () => setCompact(true);
-
-      window.addEventListener("message", function (e) {
-        if (!e.data || e.data.type !== "QAI_HOST_STATE") return;
-        document.body.classList.toggle("qai-compact", !Boolean(e.data.open));
-      });
-    })();
-
   </script>
 </body>
 
