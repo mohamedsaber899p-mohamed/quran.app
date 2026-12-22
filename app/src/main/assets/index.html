@@ -24,46 +24,34 @@
     <style>
         #qaiHostFab {
             position: fixed;
-            left: max(16px, env(safe-area-inset-left));
-            bottom: max(20px, env(safe-area-inset-bottom));
-            width: 56px;
-            height: 56px;
-            padding: 3px;
-            border-radius: 18px;
-            border: 2px solid rgba(232, 197, 112, 0.9);
-            background: linear-gradient(145deg, #e8d39a, #0a7258 48%, #063c30);
-            box-shadow: 0 9px 28px rgba(0, 0, 0, 0.48), 0 0 0 3px rgba(5, 74, 57, 0.32), inset 0 1px 0 rgba(255, 255, 255, 0.55);
+            left: max(14px, env(safe-area-inset-left));
+            bottom: max(16px, env(safe-area-inset-bottom));
+            width: 60px;
+            height: 60px;
+            padding: 0;
+            border-radius: 50%;
+            border: 2px solid rgba(235, 199, 104, 0.95);
+            background: #075b38;
+            box-shadow: 0 5px 16px rgba(0, 0, 0, 0.28),
+                        0 0 0 3px rgba(13, 91, 56, 0.16);
             cursor: pointer;
             display: flex;
             align-items: center;
             justify-content: center;
             z-index: 2147483646;
             -webkit-tap-highlight-color: transparent;
-            transition: transform 0.16s ease;
+            transition: transform 0.16s ease, box-shadow 0.16s ease;
+            overflow: visible;
         }
         #qaiHostFab:active {
-            transform: scale(0.95);
+            transform: scale(0.94);
         }
         #qaiHostFab img {
             width: 100%;
             height: 100%;
             object-fit: cover;
-            border-radius: 14px;
+            border-radius: 50%;
             display: block;
-            pointer-events: none;
-        }
-        #qaiHostFab::after {
-            content: "AI";
-            position: absolute;
-            bottom: -7px;
-            right: -6px;
-            font: 800 9px system-ui;
-            color: #092c22;
-            background: #f3d78f;
-            border: 1px solid #fff0c2;
-            border-radius: 7px;
-            padding: 2px 5px;
-            line-height: 1;
             pointer-events: none;
         }
         #qaiHostFab.hidden {
