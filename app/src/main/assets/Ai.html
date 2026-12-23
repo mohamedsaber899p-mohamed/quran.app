@@ -387,7 +387,13 @@
     .message-author { font-size: 13.5px; font-weight: 800; }
     .message-time { font-size: 11.5px; color: var(--text-muted); }
 
-    .message-text { font-size: 15px; line-height: 1.85; color: var(--text-primary); white-space: pre-wrap; word-wrap: break-word; }
+    .message-text { font-size: var(--chat-font-size, 15px); line-height: 1.85; color: var(--text-primary); white-space: pre-wrap; overflow-wrap: anywhere; }
+    .setting-check { display:flex; align-items:center; gap:10px; padding:10px 12px; margin:7px 0; border:1px solid var(--border); border-radius:12px; color:var(--text-secondary); font-size:13px; background:rgba(255,255,255,.035); }
+    .setting-check input { accent-color:#34a853; width:17px; height:17px; }
+    body[data-theme="midnight"] { --accent:#60a5fa; --accent-2:#38bdf8; --accent-glow:rgba(96,165,250,.18); }
+    body[data-theme="emerald"] { --accent:#34d399; --accent-2:#10b981; --accent-glow:rgba(52,211,153,.18); }
+    body.compact .message-content { padding:10px 12px; border-radius:13px; }
+    body.compact .message { margin-bottom:10px; }
 
     .message-media { margin-top: 10px; display: flex; flex-direction: column; gap: 8px; }
     .message-media img { max-width: 320px; max-height: 240px; border-radius: 12px; border: 1px solid var(--border); }
@@ -554,6 +560,12 @@
     .toast.success { background: var(--success); color: #fff; }
     .toast.warning { background: var(--warning); color: #111; }
 
+    .sidebar, .chat-header, .input-area { backdrop-filter: blur(22px) saturate(145%); }
+    .message-content { transition: transform .18s ease, border-color .18s ease; }
+    .message-content:active { transform: scale(.995); }
+    .quick-chip { transition: transform .18s ease, background .18s ease; }
+    .quick-chip:active, .tool-btn:active, .send-btn:active { transform: scale(.94); }
+    .input-wrapper { box-shadow: 0 12px 36px rgba(0,0,0,.16), inset 0 1px rgba(255,255,255,.04); }
     @media (max-width: 768px) {
       .sidebar { position: fixed; right: 0; top: 0; height: 100dvh; transform: translateX(100%); }
       .sidebar.open { transform: translateX(0); }
@@ -601,6 +613,37 @@
         <label class="input-label">تعليمات النظام</label>
         <textarea class="input-field" id="systemPromptInput" placeholder="اكتب تعليمات إضافية للمساعد..."></textarea>
       </div>
+
+      <div class="input-group">
+        <label class="input-label">ذاكرة المحادثة</label>
+        <select class="input-field" id="historyLimit">
+          <option value="6">آخر 6 رسائل</option>
+          <option value="10">آخر 10 رسائل</option>
+          <option value="16">آخر 16 رسالة</option>
+          <option value="24">آخر 24 رسالة</option>
+          <option value="40">آخر 40 رسالة</option>
+        </select>
+      </div>
+      <div class="input-group">
+        <label class="input-label">حجم الخط</label>
+        <select class="input-field" id="fontSizeSelect">
+          <option value="14">صغير</option>
+          <option value="15">متوسط</option>
+          <option value="17">كبير</option>
+          <option value="19">كبير جداً</option>
+        </select>
+      </div>
+      <div class="input-group">
+        <label class="input-label">المظهر</label>
+        <select class="input-field" id="themeSelect">
+          <option value="dark">داكن زجاجي</option>
+          <option value="midnight">منتصف الليل الأزرق</option>
+          <option value="emerald">أخضر زمردي</option>
+        </select>
+      </div>
+      <label class="setting-check"><input type="checkbox" id="enterToSend" checked> الإرسال بزر Enter</label>
+      <label class="setting-check"><input type="checkbox" id="compactMode"> فقاعات محادثة مدمجة</label>
+      <label class="setting-check"><input type="checkbox" id="keepScreen"> إبقاء الشاشة مضاءة أثناء الرد</label>
 
       <button type="button" class="btn" id="saveSettingsBtn">حفظ الإعدادات</button>
       <button type="button" class="btn" id="clearChatBtn">مسح المحادثة الحالية</button>
@@ -714,6 +757,13 @@
       systemPrompt: localStorage.getItem("qai_system_prompt") || "",
       model: localStorage.getItem("qai_model") || "gemini-2.5-flash",
       autoRead: localStorage.getItem("qai_auto_read") === "1",
+      historyLimit: Number(localStorage.getItem("qai_history_limit") || 16),
+      fontSize: Number(localStorage.getItem("qai_font_size") || 15),
+      theme: localStorage.getItem("qai_theme") || "dark",
+      enterToSend: localStorage.getItem("qai_enter_send") !== "0",
+      compactMode: localStorage.getItem("qai_compact") === "1",
+      keepScreen: localStorage.getItem("qai_keep_screen") === "1",
+      wakeLock: null,
       conversations: loadConversations(),
       activeChatId: null,
       image: null,
@@ -726,6 +776,12 @@
     const el = {
       backdrop: document.getElementById("backdrop"),
       systemPromptInput: document.getElementById("systemPromptInput"),
+      historyLimit: document.getElementById("historyLimit"),
+      fontSizeSelect: document.getElementById("fontSizeSelect"),
+      themeSelect: document.getElementById("themeSelect"),
+      enterToSend: document.getElementById("enterToSend"),
+      compactMode: document.getElementById("compactMode"),
+      keepScreen: document.getElementById("keepScreen"),
       modelSelect: document.getElementById("modelSelect"),
       modelBadge: document.getElementById("modelBadge"),
       statusDot: document.getElementById("statusDot"),
@@ -931,8 +987,21 @@
       el.messagesContainer.scrollTop = el.messagesContainer.scrollHeight;
     }
 
+    function applyPreferences() {
+      document.documentElement.style.setProperty("--chat-font-size", state.fontSize + "px");
+      document.body.dataset.theme = state.theme;
+      document.body.classList.toggle("compact", state.compactMode);
+      if (el.historyLimit) el.historyLimit.value = String(state.historyLimit);
+      if (el.fontSizeSelect) el.fontSizeSelect.value = String(state.fontSize);
+      if (el.themeSelect) el.themeSelect.value = state.theme;
+      if (el.enterToSend) el.enterToSend.checked = state.enterToSend;
+      if (el.compactMode) el.compactMode.checked = state.compactMode;
+      if (el.keepScreen) el.keepScreen.checked = state.keepScreen;
+    }
+
     function init() {
       el.systemPromptInput.value = state.systemPrompt;
+      applyPreferences();
       el.modelSelect.value = state.model;
       el.modelBadge.textContent = el.modelSelect.options[el.modelSelect.selectedIndex].text;
       updateAutoReadLabel();
@@ -965,9 +1034,22 @@
       el.saveSettingsBtn.onclick = () => {
         state.systemPrompt = el.systemPromptInput.value.trim();
         state.model = el.modelSelect.value;
+        state.historyLimit = Number(el.historyLimit.value);
+        state.fontSize = Number(el.fontSizeSelect.value);
+        state.theme = el.themeSelect.value;
+        state.enterToSend = el.enterToSend.checked;
+        state.compactMode = el.compactMode.checked;
+        state.keepScreen = el.keepScreen.checked;
         localStorage.setItem("qai_system_prompt", state.systemPrompt);
         localStorage.setItem("qai_model", state.model);
-        showToast("تم حفظ الإعدادات", "success");
+        localStorage.setItem("qai_history_limit", String(state.historyLimit));
+        localStorage.setItem("qai_font_size", String(state.fontSize));
+        localStorage.setItem("qai_theme", state.theme);
+        localStorage.setItem("qai_enter_send", state.enterToSend ? "1" : "0");
+        localStorage.setItem("qai_compact", state.compactMode ? "1" : "0");
+        localStorage.setItem("qai_keep_screen", state.keepScreen ? "1" : "0");
+        applyPreferences();
+        showToast("تم حفظ إعداداتك وتطبيقها", "success");
       };
 
       el.clearChatBtn.onclick = () => {
@@ -1009,7 +1091,7 @@
       });
 
       el.chatInput.addEventListener("keydown", (e) => {
-        if (e.key === "Enter" && !e.shiftKey) { e.preventDefault(); sendMessage(); }
+        if (e.key === "Enter" && !e.shiftKey && state.enterToSend) { e.preventDefault(); sendMessage(); }
       });
 
       el.sendBtn.onclick = sendMessage;
@@ -1087,8 +1169,19 @@
       renderHistory();
       appendMessageDom("user", displayText, mediaSnap, timeStr);
 
+      // The API endpoint receives a single prompt string. Include recent turns explicitly
+      // so every request carries the conversation context instead of starting from zero.
+      const previousTurns = chat.messages.slice(0, -1).slice(-state.historyLimit);
+      const conversationContext = previousTurns.map((m) =>
+        (m.role === "user" ? "المستخدم" : "المساعد") + ": " + (m.text || "")
+      ).join("\\n");
+      const contextualPrompt = conversationContext
+        ? "سياق المحادثة السابقة (تابع الحوار ولا تتعامل مع الرسالة كأنها بداية جديدة):\\n" +
+          conversationContext + "\\n\\nرسالة المستخدم الحالية: " + prompt
+        : prompt;
+
       const payload = {
-        prompt, model: state.model, systemPrompt: state.systemPrompt,
+        prompt: contextualPrompt, model: state.model, systemPrompt: state.systemPrompt,
         image: state.image ? { base64: state.image.base64, mimeType: state.image.mimeType } : null,
         file: state.file ? { name: state.file.name, base64: state.file.base64, mimeType: state.file.mimeType } : null,
         audio: state.audio ? { base64: state.audio.base64, mimeType: state.audio.mimeType } : null
@@ -1099,13 +1192,17 @@
       renderAttachments(); updateSendState();
 
       state.isLoading = true;
+      if (state.keepScreen && navigator.wakeLock?.request) {
+        try { state.wakeLock = await navigator.wakeLock.request("screen"); } catch (_) {}
+      }
       el.typingIndicator.classList.add("active");
       el.statusDot.className = "status-dot busy";
       el.statusText.textContent = "جاري الرد...";
 
       try {
         const res = await fetch(WORKER_URL, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(payload) });
-        const data = await res.json();
+        const data = await res.json().catch(() => ({}));
+        if (!res.ok) throw new Error(data.error || data.message || ("HTTP " + res.status));
         const reply = data.reply || data.response || "لم يصل رد نصي.";
         const replyTime = new Date().toLocaleTimeString("ar-EG", { hour: "2-digit", minute: "2-digit" });
 
@@ -1126,6 +1223,7 @@
         el.statusText.textContent = "خطأ اتصال";
       } finally {
         state.isLoading = false;
+        if (state.wakeLock) { try { await state.wakeLock.release(); } catch (_) {} state.wakeLock = null; }
         updateSendState();
       }
     }
